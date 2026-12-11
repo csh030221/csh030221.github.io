@@ -73,13 +73,15 @@
               <a href="https://github.com/csh030221/12bit-matrix-npu-etri-500nm" aria-label="View the matrix NPU on GitHub">View project on GitHub</a>
             </div>
             <details>
-              <summary><span class="closed">Show implementation details</span><span class="opened">Hide implementation details</span><i aria-hidden="true"></i></summary>
+              <summary><span class="closed">Show NPU timing and verification</span><span class="opened">Hide NPU timing and verification</span><i aria-hidden="true"></i></summary>
               <div class="detail">
                 <h4>Architecture and verification</h4>
-                <p>The multiplier passed all 4,096 signed input combinations in RTL simulation. Our team verified all 16 NPU instructions in gate-level simulation with annotated routing delays.</p>
-                <h4>Synthesis and post-route static timing analysis</h4>
-                <p>At synthesis, Oasys-RTL reported +3.901 ns of setup slack on the core’s register writeback path under a 50 ns constraint. After clock-tree synthesis and routing, our team used Nitro-SoC to check the full chip at 65 ns with I/O delays.</p>
-                <p>At the slow corner, the tightest reported setup path ran from the instruction register to an SRAM address output. The address arrived at 55.697 ns against a 57.000 ns requirement, leaving +1.303 ns. At the fast corner, the smallest reported hold slack was +1.174 ns on register-file feedback paths. The setup and hold violation reports listed no paths.</p>
+                <p>The multiplier passed all 4,096 signed input combinations in RTL simulation. With routed delays back-annotated, the gate-level test exercised all 16 instructions and checked 17 writes to the external SRAM model.</p>
+                <h4>50 ns core synthesis</h4>
+                <p>Oasys-RTL mapped the core to 1,052 cells, including 158 flip-flops. The reported setup path ran from instruction register bit 11 through the multiplier and adder to bit 11 of register 1 on writeback. Data arrived at 45.2523 ns against a 49.1531 ns requirement, leaving +3.901 ns of setup slack.</p>
+                <h4>65 ns post-route static timing analysis</h4>
+                <p>After clock-tree synthesis and routing, our team used Nitro-SoC to check the full chip with I/O delays. At the slow corner, the smallest setup slack was +1.303 ns from instruction register bit 11 to SRAM address output bit 9. The address arrived at 55.697 ns against a 57.000 ns requirement.</p>
+                <p>At the fast corner, two feedback paths tied for the smallest hold slack of +1.174 ns. In register 7 and register 4, bit 4 passed from Q through the feedback multiplexers back to D of the same flip-flop. Each check reported five paths. The setup and hold violation reports listed no paths.</p>
                 <h4>Physical verification and post-layout simulation</h4>
                 <p>The routed layout had zero DRC violations and passed LVS. After RC extraction, a transistor-level simulation exercised reset and clocking with a constant input word. I use the portable RTL testbench to check each memory write against a Python instruction set simulator.</p>
               </div>
@@ -103,12 +105,12 @@
               <a href="https://github.com/csh030221/booth-matrix-multiplier-slave" aria-label="View the 2×2 matrix multiplication slave on GitHub">View project on GitHub</a>
             </div>
             <details>
-              <summary><span class="closed">Show implementation details</span><span class="opened">Hide implementation details</span><i aria-hidden="true"></i></summary>
+              <summary><span class="closed">Show Booth MAC design and verification</span><span class="opened">Hide Booth MAC design and verification</span><i aria-hidden="true"></i></summary>
               <div class="detail">
-                <h4>Shared arithmetic hardware</h4>
-                <p>The shared 8-bit adder precomputes results for both possible carry inputs, then selects the sum in stages. The output logic clamps a dot product of +128 to +127 so it fits in a signed byte.</p>
+                <h4>Datapath and register reuse</h4>
+                <p>The shared 8-bit adder precomputes sums for both carry inputs and selects the result in stages. Only the first matrix result needs its own register. Once an operand has had its last read, the controller reuses its storage for one of the remaining three results. Two products of (−8) × (−8) sum to +128, which the output logic clamps to +127.</p>
                 <h4>Synthesis and functional verification</h4>
-                <p>At logic synthesis, the reported setup path arrived at 14.7274 ns against a requirement of 15.118 ns. At a 16 ns clock period, all 1,268 RTL transactions matched the reference matrix and return address, covering all 16 addresses. The archived synthesized-netlist waveform also matched across all 1,268 transactions.</p>
+                <p>At logic synthesis, the reported setup path arrived at 14.7274 ns against a requirement of 15.118 ns. The testbench checked 12 directed cases, all 256 signed scalar operand pairs embedded in matrices, and 1,000 random transactions. All 1,268 result matrices and return addresses matched in both the RTL and synthesized-netlist traces. The traces showed 52 clock periods (832 ns at 16 ns per period) from busy assertion to valid output.</p>
               </div>
             </details>
           </div>
@@ -133,10 +135,12 @@
               <a href="https://github.com/csh030221/fpga-vision-rover" aria-label="View the RISC-V AI Vision EOD Tracked Robot on GitHub">View project on GitHub</a>
             </div>
             <details>
-              <summary><span class="closed">Show implementation details</span><span class="opened">Hide implementation details</span><i aria-hidden="true"></i></summary>
+              <summary><span class="closed">Show FPGA integration and test results</span><span class="opened">Hide FPGA integration and test results</span><i aria-hidden="true"></i></summary>
               <div class="detail">
                 <h4>Hardware and firmware</h4>
                 <p>I used Fusion to fit the camera and folding arm to the chassis. On the DE2 board, the Cyclone II FPGA links the processor to the camera and nine AX-12A servos. Firmware confirms alignment across several frames and checks gripper load before lifting a can.</p>
+                <h4>Processor memory and FPGA fit</h4>
+                <p>The RISC-V core shares a 16 KiB address space for instructions and data. Two synchronized RAM copies allow an instruction fetch and a data read in the same cycle. The complete design used 5,123 of the FPGA’s 33,216 logic elements.</p>
                 <h4>Bench and simulation results</h4>
                 <p>Our team observed two consecutive pickups in each of three runs with an earlier calibration. For the 190 mm calibration, four RTL simulations exercised the compiled firmware with camera and actuator models, including stops during approach and return.</p>
               </div>

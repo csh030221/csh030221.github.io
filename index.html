@@ -34,7 +34,7 @@
         <div class="bio">
           <p class="standing-label">Undergraduate</p>
           <p class="affiliation">Electronic Engineering <span>·</span> Kyung Hee University</p>
-          <p class="summary">I designed the signed multiplier for a 12-bit matrix NPU and co-designed a Booth MAC accelerator that met a 62.5 MHz synthesis target in ETRI 500 nm CMOS. For a vision-guided rover, I integrated a RISC-V FPGA system with embedded C firmware that steers the tracks and controls the gripper.</p>
+          <p class="summary">I designed the signed multiplier for a 12-bit matrix NPU in ETRI 500 nm CMOS. After routing, our team’s NPU met setup and hold timing at a 65 ns clock period. I also co-designed a shared Booth MAC and integrated a RISC-V FPGA with embedded C firmware to steer a vision-guided rover and control its gripper.</p>
           <div class="contacts">
             <a href="mailto:csh030221@khu.ac.kr">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
@@ -64,10 +64,10 @@
             </div>
             <p>I designed the signed 6 × 6-bit Baugh–Wooley multiplier for our team’s neural processing unit (NPU). A Dadda tree reduces its partial products to two rows. The NPU reuses this multiplier for all eight products in a 2 × 2 matrix multiplication and processes larger fully connected layers in tiles.</p>
             <dl class="metrics">
-              <div><dt>Instructions</dt><dd>16</dd></div>
-              <div><dt>Test clock</dt><dd>65 ns</dd></div>
-              <div><dt>DRC violations</dt><dd>0</dd></div>
-              <div><dt>LVS result</dt><dd>Matched</dd></div>
+              <div><dt>Post-route clock period</dt><dd>65 ns</dd></div>
+              <div><dt>Setup slack · slow corner</dt><dd>+1.303 ns</dd></div>
+              <div><dt>Hold slack · fast corner</dt><dd>+1.174 ns</dd></div>
+              <div><dt>Clock tree sinks</dt><dd>158</dd></div>
             </dl>
             <div class="source-links">
               <a href="https://github.com/csh030221/12bit-matrix-npu-etri-500nm" aria-label="View the matrix NPU on GitHub">View project on GitHub</a>
@@ -77,10 +77,11 @@
               <div class="detail">
                 <h4>Architecture and verification</h4>
                 <p>The multiplier passed all 4,096 signed input combinations in RTL simulation. Our team verified all 16 NPU instructions in gate-level simulation with annotated routing delays.</p>
-                <h4>Physical implementation</h4>
-                <p>Our team mapped the core to the ETRI 500 nm CMOS process, planned the I/O ring, built the clock tree, and routed the design. Static timing analysis showed positive setup and hold margins at the target clock period. The final layout passed design rule checks and matched the source circuit.</p>
-                <h4>Post-layout simulation</h4>
-                <p>After RC extraction, a transistor-level simulation exercised reset and clocking with a constant input word. I use the portable RTL testbench to check each memory write against a Python instruction set simulator.</p>
+                <h4>Synthesis and post-route static timing analysis</h4>
+                <p>At synthesis, Oasys-RTL reported +3.901 ns of setup slack on the core’s register writeback path under a 50 ns constraint. After clock-tree synthesis and routing, our team used Nitro-SoC to check the full chip at 65 ns with I/O delays.</p>
+                <p>At the slow corner, the tightest reported setup path ran from the instruction register to an SRAM address output. The address arrived at 55.697 ns against a 57.000 ns requirement, leaving +1.303 ns. At the fast corner, the smallest reported hold slack was +1.174 ns on register-file feedback paths. The setup and hold violation reports listed no paths.</p>
+                <h4>Physical verification and post-layout simulation</h4>
+                <p>The routed layout had zero DRC violations and passed LVS. After RC extraction, a transistor-level simulation exercised reset and clocking with a constant input word. I use the portable RTL testbench to check each memory write against a Python instruction set simulator.</p>
               </div>
             </details>
           </div>
@@ -93,8 +94,8 @@
           <div>
             <p><strong>RTL design and logic synthesis.</strong> I co-designed the SystemVerilog RTL and worked on synthesis in Oasys-RTL for ETRI 500 nm CMOS. One Booth multiply–accumulate unit handles all eight signed 4-bit products. The controller reuses input registers for three of the four results, keeping the mapped cell area below our 250,000 µm² budget.</p>
             <dl class="metrics">
-              <div><dt>Target clock</dt><dd>62.5 MHz</dd></div>
-              <div><dt>Setup slack</dt><dd>+390.6 ps</dd></div>
+              <div><dt>Synthesis target</dt><dd>62.5 MHz</dd></div>
+              <div><dt>Synthesis setup slack</dt><dd>+390.6 ps</dd></div>
               <div><dt>Mapped cells</dt><dd>421</dd></div>
               <div><dt>Cell area (µm²)</dt><dd>246,989</dd></div>
             </dl>
@@ -106,8 +107,8 @@
               <div class="detail">
                 <h4>Shared arithmetic hardware</h4>
                 <p>The shared 8-bit adder precomputes results for both possible carry inputs, then selects the sum in stages. The output logic clamps a dot product of +128 to +127 so it fits in a signed byte.</p>
-                <h4>Timing and verification</h4>
-                <p>The reported setup path arrived at 14.7274 ns against a requirement of 15.118 ns. At a 16 ns clock period, all 1,268 RTL transactions matched the reference matrix and return address, covering all 16 addresses. The archived synthesized-netlist waveform also matched across all 1,268 transactions.</p>
+                <h4>Synthesis and functional verification</h4>
+                <p>At logic synthesis, the reported setup path arrived at 14.7274 ns against a requirement of 15.118 ns. At a 16 ns clock period, all 1,268 RTL transactions matched the reference matrix and return address, covering all 16 addresses. The archived synthesized-netlist waveform also matched across all 1,268 transactions.</p>
               </div>
             </details>
           </div>
@@ -148,7 +149,7 @@
         <dl class="skills">
           <div><dt>Arithmetic RTL</dt><dd>Designed a signed 6 × 6-bit Baugh–Wooley multiplier in SystemVerilog with a Dadda reduction tree. On a separate matrix accelerator, I co-designed a datapath that shares one radix-2 Booth MAC across eight products.</dd></div>
           <div><dt>Functional verification</dt><dd>Checked all 4,096 multiplier input pairs in Icarus Verilog and compared NPU memory writes with a Python instruction-set model. For the matrix slave, a SystemVerilog scoreboard checked 1,268 result matrices and return addresses in ModelSim.</dd></div>
-          <div><dt>Logic synthesis and timing</dt><dd>Used Oasys-RTL to map the matrix slave to ETRI 500 nm standard cells and reviewed the setup path against a 16 ns clock constraint. The mapped design used 421 cells and had 390.6 ps of setup slack.</dd></div>
+          <div><dt>Post-route static timing analysis</dt><dd>On the 12-bit NPU, our team traced the smallest setup and hold margins across five reported paths per check. We checked the SRAM address output against its I/O delay budget at the slow corner and register-file feedback against the hold requirement at the fast corner.</dd></div>
           <div><dt>Physical design and verification</dt><dd>Our NPU team used Nitro-SoC for floorplanning, clock-tree synthesis and routing. We checked the layout with Calibre DRC and LVS, then used Calibre xRC and Eldo to simulate reset and clock behavior with extracted parasitics.</dd></div>
           <div><dt>FPGA and embedded C</dt><dd>Integrated the five-stage RISC-V SoC on a Cyclone II FPGA with a HuskyLens camera and DYNAMIXEL AX-12A servos. Tested the compiled C control firmware in Verilator with simulated camera and actuator feedback.</dd></div>
         </dl>

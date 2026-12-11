@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Seung-Hee Cho’s engineering CV at Kyung Hee University. Selected work includes signed multipliers in ETRI 500 nm CMOS and a RISC-V FPGA vision rover.">
+  <link rel="canonical" href="https://csh030221.github.io/">
+  <title>Seung-Hee Cho — Electronic Engineering</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <h1 class="identity"><a href="#top">Seung-Hee Cho</a></h1>
+      <nav aria-label="Main">
+        <a href="#top" aria-current="location">Profile</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </nav>
+      <button type="button" class="print" id="print">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6zM18 12h1"/></svg>
+        Print CV
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section id="profile" class="hero" aria-label="Profile">
+      <div class="wrap intro">
+        <div class="bio">
+          <p class="standing-label">Undergraduate</p>
+          <p class="affiliation">Electronic Engineering <span>·</span> Kyung Hee University</p>
+          <p class="summary">I designed the signed multiplier for a 12-bit matrix NPU and co-designed a Booth MAC accelerator that met a 62.5 MHz synthesis target in ETRI 500 nm CMOS. For a vision-guided rover, I integrated a RISC-V FPGA system with embedded C firmware that steers the tracks and controls the gripper.</p>
+          <div class="contacts">
+            <a href="mailto:csh030221@khu.ac.kr">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+              csh030221@khu.ac.kr
+            </a>
+            <a href="https://csh030221.github.io/" aria-label="CV at csh030221.github.io">csh030221.github.io</a>
+            <a class="github" href="https://github.com/csh030221">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 21c-5.5 1.6-5.5-2.7-7.5-3.2m15 4v-3.9c0-1.1-.4-1.9-1-2.4 3.4-.4 7-1.7 7-7.3 0-1.6-.6-3-1.6-4.1.2-.5.6-2-.1-3.6 0 0-1.3-.4-4.3 1.6a15.6 15.6 0 0 0-8 0C5-.3 3.7.5 3.7.5c-.7 1.6-.3 3.1-.1 3.6A6 6 0 0 0 2 8.2c0 5.6 3.6 6.9 7 7.3-.6.5-1 1.3-1 2.4v3.9"/></svg>
+              GitHub<span class="print-only"> · github.com/csh030221</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap cv">
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Selected projects</h2>
+        <article class="row project-entry" aria-labelledby="npu-title">
+          <figure class="project-image floorplan-image" id="npu-floorplan">
+            <img src="npu-floorplan-review.png" width="960" height="840" alt="A rectangular core surrounded by I/O pads on all four sides">
+            <figcaption>Core and I/O pad placement, redrawn from the Nitro-SoC layout.</figcaption>
+          </figure>
+          <div>
+            <div class="title-line">
+              <h3 id="npu-title">12-bit Matrix NPU in ETRI 500 nm CMOS</h3>
+              <span class="meta">Team project · <time datetime="2026-11-04">Nov 4</time>–<time datetime="2026-11-25">25, 2026</time></span>
+            </div>
+            <p>I designed the signed 6 × 6-bit Baugh–Wooley multiplier for our team’s neural processing unit (NPU). A Dadda tree reduces its partial products to two rows. The NPU reuses this multiplier for all eight products in a 2 × 2 matrix multiplication and processes larger fully connected layers in tiles.</p>
+            <dl class="metrics">
+              <div><dt>Instructions</dt><dd>16</dd></div>
+              <div><dt>Test clock</dt><dd>65 ns</dd></div>
+              <div><dt>DRC violations</dt><dd>0</dd></div>
+              <div><dt>LVS result</dt><dd>Matched</dd></div>
+            </dl>
+            <div class="source-links">
+              <a href="https://github.com/csh030221/12bit-matrix-npu-etri-500nm" aria-label="View the matrix NPU on GitHub">View project on GitHub</a>
+            </div>
+            <details>
+              <summary><span class="closed">Show implementation details</span><span class="opened">Hide implementation details</span><i aria-hidden="true"></i></summary>
+              <div class="detail">
+                <h4>Architecture and verification</h4>
+                <p>The multiplier passed all 4,096 signed input combinations in RTL simulation. Our team verified all 16 NPU instructions in gate-level simulation with annotated routing delays.</p>
+                <h4>Physical implementation</h4>
+                <p>Our team mapped the core to the ETRI 500 nm CMOS process, planned the I/O ring, built the clock tree, and routed the design. Static timing analysis showed positive setup and hold margins at the target clock period. The final layout passed design rule checks and matched the source circuit.</p>
+                <h4>Post-layout simulation</h4>
+                <p>After RC extraction, a transistor-level simulation exercised reset and clocking with a constant input word. I use the portable RTL testbench to check each memory write against a Python instruction set simulator.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="row project-entry" id="matrix-slave" aria-labelledby="matrix-slave-title">
+          <div class="title-line">
+            <h3 id="matrix-slave-title">2×2 Matrix Multiplication Slave with a Shared Booth MAC</h3>
+            <span class="meta">Team project · <time datetime="2026-10">Oct 2026</time></span>
+          </div>
+          <div>
+            <p><strong>RTL design and logic synthesis.</strong> I co-designed the SystemVerilog RTL and worked on synthesis in Oasys-RTL for ETRI 500 nm CMOS. One Booth multiply–accumulate unit handles all eight signed 4-bit products. The controller reuses input registers for three of the four results, keeping the mapped cell area below our 250,000 µm² budget.</p>
+            <dl class="metrics">
+              <div><dt>Target clock</dt><dd>62.5 MHz</dd></div>
+              <div><dt>Setup slack</dt><dd>+390.6 ps</dd></div>
+              <div><dt>Mapped cells</dt><dd>421</dd></div>
+              <div><dt>Cell area (µm²)</dt><dd>246,989</dd></div>
+            </dl>
+            <div class="source-links">
+              <a href="https://github.com/csh030221/booth-matrix-multiplier-slave" aria-label="View the 2×2 matrix multiplication slave on GitHub">View project on GitHub</a>
+            </div>
+            <details>
+              <summary><span class="closed">Show implementation details</span><span class="opened">Hide implementation details</span><i aria-hidden="true"></i></summary>
+              <div class="detail">
+                <h4>Shared arithmetic hardware</h4>
+                <p>The shared 8-bit adder precomputes results for both possible carry inputs, then selects the sum in stages. The output logic clamps a dot product of +128 to +127 so it fits in a signed byte.</p>
+                <h4>Timing and verification</h4>
+                <p>The reported setup path arrived at 14.7274 ns against a requirement of 15.118 ns. At a 16 ns clock period, all 1,268 RTL transactions matched the reference matrix and return address, covering all 16 addresses. The archived synthesized-netlist waveform also matched across all 1,268 transactions.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="row project-entry" id="ai-vision-eod" aria-labelledby="ai-vision-eod-title">
+          <div class="project-image rover-image" id="dice2">
+            <img src="rover.jpg?v=709f8810" width="1280" height="721" loading="lazy" decoding="async" alt="Three-quarter view of the tracked robot with its gripper extended to the left above the blue chassis and black tracks">
+          </div>
+          <div>
+            <div class="title-line">
+              <h3 id="ai-vision-eod-title">AI Vision EOD Tracked Robot with a RISC-V SoC on DE2, HuskyLens and DYNAMIXEL AX-12A Servos</h3>
+              <span class="meta">Team project · <time datetime="2026-11-26">Nov 26</time> – <time datetime="2026-12-10">Dec 10, 2026</time></span>
+            </div>
+            <p>I integrated the FPGA, embedded C firmware and robotic arm on a tracked rover that collects tagged cans. A HuskyLens camera reports tag positions to a five-stage RISC-V processor. The processor steers the rover and selects a side or overhead grasp for each pickup.</p>
+            <dl class="metrics">
+              <div><dt>FPGA clock</dt><dd>50 MHz</dd></div>
+              <div><dt>Logic elements used</dt><dd>15%</dd></div>
+              <div><dt>Servos</dt><dd>9</dd></div>
+              <div><dt>RTL scenarios passed</dt><dd>4</dd></div>
+            </dl>
+            <div class="source-links">
+              <a href="https://github.com/csh030221/fpga-vision-rover" aria-label="View the RISC-V AI Vision EOD Tracked Robot on GitHub">View project on GitHub</a>
+            </div>
+            <details>
+              <summary><span class="closed">Show implementation details</span><span class="opened">Hide implementation details</span><i aria-hidden="true"></i></summary>
+              <div class="detail">
+                <h4>Hardware and firmware</h4>
+                <p>I used Fusion to fit the camera and folding arm to the chassis. On the DE2 board, the Cyclone II FPGA links the processor to the camera and nine AX-12A servos. Firmware confirms alignment across several frames and checks gripper load before lifting a can.</p>
+                <h4>Bench and simulation results</h4>
+                <p>Our team observed two consecutive pickups in each of three runs with an earlier calibration. For the 190 mm calibration, four RTL simulations exercised the compiled firmware with camera and actuator models, including stops during approach and return.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+      <section id="skills" class="row">
+        <h2>Technical skills</h2>
+        <dl class="skills">
+          <div><dt>Arithmetic RTL</dt><dd>Designed a signed 6 × 6-bit Baugh–Wooley multiplier in SystemVerilog with a Dadda reduction tree. On a separate matrix accelerator, I co-designed a datapath that shares one radix-2 Booth MAC across eight products.</dd></div>
+          <div><dt>Functional verification</dt><dd>Checked all 4,096 multiplier input pairs in Icarus Verilog and compared NPU memory writes with a Python instruction-set model. For the matrix slave, a SystemVerilog scoreboard checked 1,268 result matrices and return addresses in ModelSim.</dd></div>
+          <div><dt>Logic synthesis and timing</dt><dd>Used Oasys-RTL to map the matrix slave to ETRI 500 nm standard cells and reviewed the setup path against a 16 ns clock constraint. The mapped design used 421 cells and had 390.6 ps of setup slack.</dd></div>
+          <div><dt>Physical design and verification</dt><dd>Our NPU team used Nitro-SoC for floorplanning, clock-tree synthesis and routing. We checked the layout with Calibre DRC and LVS, then used Calibre xRC and Eldo to simulate reset and clock behavior with extracted parasitics.</dd></div>
+          <div><dt>FPGA and embedded C</dt><dd>Integrated the five-stage RISC-V SoC on a Cyclone II FPGA with a HuskyLens camera and DYNAMIXEL AX-12A servos. Tested the compiled C control firmware in Verilator with simulated camera and actuator feedback.</dd></div>
+        </dl>
+      </section>
+      <section id="education" class="row">
+        <h2>Education</h2>
+        <div>
+          <div class="title-line">
+            <h3>Kyung Hee University</h3>
+            <span class="meta">2022 – Present</span>
+          </div>
+          <p>Department of Electronic Engineering<br>College of Electronics and Information</p>
+          <p class="standing">Undergraduate</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>Seung-Hee Cho</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

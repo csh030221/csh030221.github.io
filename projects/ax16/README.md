@@ -1,8 +1,8 @@
-# AX16 · Natural-language motor control on 16 NPU cores
+# A 16-Core NPU Board for Natural-Language Control of the DYNAMIXEL AX-12A Motor via Standalone Inference with a stories260K-Based Language Model
 
 [Engineering CV](https://csh030221.github.io/#ax16) · [SystemVerilog arbiter](rtl/row_arbiter.sv) · [Data formats](tools/board_io.py) · [Benchmark data](results/)
 
-A six-person digital design project at Kyung Hee University, November–December 2026. We extended our [12-bit matrix NPU](https://github.com/csh030221/12bit-matrix-npu-etri-500nm) into a multi-chip inference system. A small transformer selects the intent of an English command. Firmware checks the arguments and emits DYNAMIXEL packets. We ran the board as a gate-level simulation and connected the simulated output to a physical AX-12W servo through a PC and U2D2.
+A six-person digital design project at Kyung Hee University, November–December 2026. We extended our [12-bit matrix NPU](https://github.com/csh030221/12bit-matrix-npu-etri-500nm) into a multi-chip inference system. A small transformer selects the intent of an English command. Firmware checks the arguments and emits DYNAMIXEL packets. The board targets the AX-12A. For the bench test, we ran a gate-level simulation and sent the resulting packets to a physical AX-12W servo through a PC and U2D2.
 
 **My contribution.** I led system architecture, board RTL and physical implementation. I developed the CPU and NPU instruction sets and assembler, fine-tuned the stories260K classifier, quantized the weights to six bits and built the image compiler. I also integrated the interactive motor demo. The verification and implementation results below are team results.
 

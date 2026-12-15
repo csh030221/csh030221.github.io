@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://csh030221.github.io/">
   <title>Seung-Hee Cho — Electronic Engineering</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=ax16-index">
+  <link rel="stylesheet" href="style.css?v=ax16-title">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
@@ -50,7 +50,7 @@
         <div class="project-index" role="navigation" aria-labelledby="project-index-title">
           <h2 id="project-index-title">Project index</h2>
           <ol>
-            <li><a href="#ax16">16-Core NPU Motor Control</a></li>
+            <li><a href="#ax16" title="A 16-Core NPU Board for Natural-Language Control of the DYNAMIXEL AX-12A Motor via Standalone Inference with a stories260K-Based Language Model">16-Core NPU Motor Control</a></li>
             <li><a href="#matrix-npu">12-bit Matrix NPU</a></li>
             <li><a href="#matrix-slave">2×2 Matrix Booth MAC</a></li>
             <li><a href="#ai-vision-eod">RISC-V Vision Rover</a></li>
@@ -68,10 +68,10 @@
           </figure>
           <div>
             <div class="title-line">
-              <h3 id="ax16-title">16-Core NPU System for Natural‑Language Motor Control</h3>
+              <h3 id="ax16-title">A <span>16-Core</span> NPU Board for <span>Natural-Language</span> Control of the DYNAMIXEL <span>AX-12A</span> Motor via Standalone Inference with a <span>stories260K-Based</span> <span>Language Model</span></h3>
               <span class="meta">Team project · <time datetime="2026-11">Nov</time>–<time datetime="2026-12">Dec 2026</time></span>
             </div>
-            <p>I led the architecture, board RTL and physical design for a six-person team. I organized 16 NPUs into four DMA groups sharing a six-port SRAM model. I fine-tuned the stories260K language model and built a compiler to pack its 6-bit weights. The simulated system translated English commands into packets that drove a physical DYNAMIXEL AX‑12W servo.</p>
+            <p>I led the architecture, board RTL and physical design for a six-person team. I organized 16 NPUs into four DMA groups sharing a six-port SRAM model. I fine-tuned the stories260K language model and built a compiler to pack its 6-bit weights. The board targets the AX‑12A. In our bench test, the simulated board translated English commands into packets that drove an AX‑12W servo.</p>
             <dl class="metrics">
               <div><dt>Throughput gain</dt><dd>5.70×</dd></div>
               <div><dt>Latency reduction</dt><dd>7.52%</dd></div>

@@ -57,6 +57,7 @@ h3{font:500 clamp(1.8rem,2.4vw,2.35rem)/1.2 var(--narrow)}
 .meta, .metrics dt,footer{font-size:.9rem;color:#5a6777}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 18px;padding:18px 0;border-block:1px solid #d6dce4;gap:12px}
 .metrics div{display:flex;flex-direction:column-reverse}
+#ax16 .metrics{align-items:start}
 .metrics dd{font:500 1.85rem/1.2 var(--narrow);color:var(--navy)}
 .metrics dt{margin-top:3px}
 summary{list-style:none;gap:12px;font-weight:600;color:var(--navy);cursor:pointer;width:fit-content;padding:6px 0}
@@ -116,7 +117,7 @@ footer{border-top:1px solid #d6dce4;padding:23px 0 30px}
   .affiliation{font-size:1.5rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@page{size:A4;margin:14mm 16mm}
+@page{size:A4;margin:12mm 15mm}
 @media print{
   .source-links{margin:2mm 0;font-size:9pt}
   .source-links a::after{content:" · " attr(href);overflow-wrap:anywhere}
@@ -127,7 +128,7 @@ footer{border-top:1px solid #d6dce4;padding:23px 0 30px}
   .bar{display:block;width:100%;height:auto;border:0;margin-bottom:1mm}
   .identity{font-size:30pt}
   .print-only{display:inline}
-  body{font:10pt/1.35 Arial,sans-serif;color:#172638}
+  body{font:9.75pt/1.29 Arial,sans-serif;color:#172638}
   .wrap,.intro{width:100%;max-width:none}
   #education .standing{font-size:10pt;margin-top:1mm}
   .hero{background:white}
@@ -142,13 +143,14 @@ footer{border-top:1px solid #d6dce4;padding:23px 0 30px}
   .row,.project-entry{display:block;border-top:1px solid #bac4d3;padding:3.5mm 0;break-inside:avoid}
   h2,#projects h2{font:500 12pt/1.1 var(--narrow);letter-spacing:.085em;text-transform:uppercase;margin:0 0 2mm}
   h3,#projects h3{font-size:17pt}
-  .row p,.detail p{margin:1mm 0 0;line-height:1.35;max-width:none}
+  .row p,.detail p{margin:1mm 0 0;line-height:1.29;max-width:none}
   .metrics{grid-template-columns:repeat(4,1fr);margin:2mm 0;padding:2mm 0}
   .metrics dd{font-size:14pt}
   .metrics dt,.meta{font-size:9pt}
   .detail h4{margin:2mm 0 0}
-  #skills{break-inside:auto}
-  .skills div,.skills div:first-child{grid-template-columns:30% 1fr;padding:1mm 0;break-inside:avoid}
+  #skills{break-inside:auto;padding-block:2mm}
+  #education{padding-block:2mm 0}
+  .skills div,.skills div:first-child{grid-template-columns:26% 1fr;padding:.75mm 0;break-inside:avoid}
 }
 .skip{position:fixed;left:-9999px;top:0;background:white;padding:12px;z-index:2}
 .skip:focus{left:0}

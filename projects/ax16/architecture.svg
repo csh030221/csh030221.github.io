@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 472" width="560" height="472" role="img" aria-labelledby="title desc">
+  <title id="title">Six-port global SRAM and four NPU groups</title>
+  <desc id="desc">An input DMA writes to shared SRAM and an output DMA reads from it. Four additional DMA controllers each serve four NPU cores. Each core has a private SRAM.</desc>
+  <defs>
+    <g id="ram">
+      <rect width="34" height="28" rx="2" fill="#e0f0ef" stroke="#297573" stroke-width="1.7"/>
+      <path d="M6 9h22M6 14h22M6 19h22" stroke="#297573" stroke-width="1.5"/>
+    </g>
+    <g id="pair">
+      <path d="M0 14H75" fill="none" stroke="#637f9e" stroke-width="2"/>
+      <use xlink:href="#ram" x="15"/>
+      <rect x="64" width="46" height="28" rx="3" fill="#203864"/>
+    </g>
+    <g id="cluster">
+      <path d="M58 0V38M52 8l6 -6 6 6M52 30l6 6 6 -6" fill="none" stroke="#536f91" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect y="40" width="116" height="42" rx="4" fill="#d9e5f5" stroke="#5779a4" stroke-width="1.5"/>
+      <path d="M58 82v14H5v146" stroke="#637f9e" fill="none" stroke-width="2"/>
+      <use xlink:href="#pair" x="5" y="108"/>
+      <use xlink:href="#pair" x="5" y="148"/>
+      <use xlink:href="#pair" x="5" y="188"/>
+      <use xlink:href="#pair" x="5" y="228"/>
+    </g>
+  </defs>
+  <rect width="560" height="472" fill="#f3f6fa"/>
+  <g font-family="Segoe UI,Arial,sans-serif" font-weight="600" fill="#203864" text-anchor="middle">
+    <g font-size="20">
+      <rect x="68" y="20" width="160" height="40" rx="4" fill="#d9e5f5" stroke="#5779a4" stroke-width="1.5"/>
+      <rect x="332" y="20" width="160" height="40" rx="4" fill="#d9e5f5" stroke="#5779a4" stroke-width="1.5"/>
+      <text x="148" y="47">Input DMA</text>
+      <text x="412" y="47">Output DMA</text>
+    </g>
+    <path d="M148 61v28m-6 -6 6 6 6 -6M412 91V63m-6 6 6 -6 6 6" stroke="#536f91" fill="none" stroke-linejoin="round" stroke-width="2.2"/>
+    <rect x="24" y="92" width="512" height="54" rx="4" fill="#203864"/>
+    <text x="280" y="127" font-size="24" fill="white">6-port global SRAM</text>
+    <g transform="translate(24 146)">
+      <use xlink:href="#cluster"/>
+      <text x="58" y="68" font-size="20">DMA 0</text>
+      <g font-size="18" fill="#fff">
+        <text x="92" y="128">00</text>
+        <text x="92" y="168">01</text>
+        <text x="92" y="208">02</text>
+        <text x="92" y="248">03</text>
+      </g>
+    </g>
+    <g transform="translate(156 146)">
+      <use xlink:href="#cluster"/>
+      <text x="58" y="68" font-size="20">DMA 1</text>
+      <g font-size="18" fill="#fff">
+        <text x="92" y="128">04</text>
+        <text x="92" y="168">05</text>
+        <text x="92" y="208">06</text>
+        <text x="92" y="248">07</text>
+      </g>
+    </g>
+    <g transform="translate(288 146)">
+      <use xlink:href="#cluster"/>
+      <text x="58" y="68" font-size="20">DMA 2</text>
+      <g font-size="18" fill="#fff">
+        <text x="92" y="128">08</text>
+        <text x="92" y="168">09</text>
+        <text x="92" y="208">10</text>
+        <text x="92" y="248">11</text>
+      </g>
+    </g>
+    <g transform="translate(420 146)">
+      <use xlink:href="#cluster"/>
+      <text x="58" y="68" font-size="20">DMA 3</text>
+      <g font-size="18" fill="#fff">
+        <text x="92" y="128">12</text>
+        <text x="92" y="168">13</text>
+        <text x="92" y="208">14</text>
+        <text x="92" y="248">15</text>
+      </g>
+    </g>
+    <g text-anchor="start" font-size="19">
+      <use xlink:href="#ram" transform="translate(115 429) scale(.78)"/>
+      <text x="153" y="447">Local SRAM</text>
+      <rect x="312" y="429" width="28" height="22" rx="3" fill="#203864"/>
+      <text x="351" y="447">NPU core</text>
+    </g>
+  </g>
+</svg>

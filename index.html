@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://csh030221.github.io/">
   <title>Seung-Hee Cho — Electronic Engineering</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=ax16-index">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
@@ -47,22 +47,31 @@
             </a>
           </div>
         </div>
+        <div class="project-index" role="navigation" aria-labelledby="project-index-title">
+          <h2 id="project-index-title">Project index</h2>
+          <ol>
+            <li><a href="#ax16">16-Core NPU Motor Control</a></li>
+            <li><a href="#matrix-npu">12-bit Matrix NPU</a></li>
+            <li><a href="#matrix-slave">2×2 Matrix Booth MAC</a></li>
+            <li><a href="#ai-vision-eod">RISC-V Vision Rover</a></li>
+          </ol>
+        </div>
       </div>
     </section>
     <div class="wrap cv">
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Selected projects</h2>
-        <article class="row project-entry" id="ax16" aria-labelledby="ax16-title">
-          <figure class="project-image floorplan-image">
-            <img src="projects/ax16/results/bandwidth.svg" width="520" height="416" alt="At 512 rows per stream, the six-port design transferred 453.43 MB/s, compared with 79.59 MB/s under the single-port limit.">
-            <figcaption>Six DMA and I/O streams in RTL simulation. The single-port baseline permits one grant per cycle.</figcaption>
+        <article class="row project-entry" tabindex="-1" id="ax16" aria-labelledby="ax16-title">
+          <figure class="project-image floorplan-image architecture">
+            <img src="projects/ax16/architecture.svg" width="560" height="472" alt="Input and output DMA share a six-port global SRAM with four DMA controllers. Each controller serves four NPU cores, each with private local memory.">
+            <figcaption>Each DMA group connects four NPU cores to global SRAM. Every core has its own local SRAM.</figcaption>
           </figure>
           <div>
             <div class="title-line">
               <h3 id="ax16-title">16-Core NPU System for Natural‑Language Motor Control</h3>
               <span class="meta">Team project · <time datetime="2026-11">Nov</time>–<time datetime="2026-12">Dec 2026</time></span>
             </div>
-            <p>I led the architecture, board RTL and physical design for a six-person team. I organized 16 NPUs into four DMA groups sharing a six-port SRAM model. I fine-tuned the stories260K language model and built a compiler to pack its 6-bit weights. The simulated system translated English commands into packets that drove a physical DYNAMIXEL AX-12W servo.</p>
+            <p>I led the architecture, board RTL and physical design for a six-person team. I organized 16 NPUs into four DMA groups sharing a six-port SRAM model. I fine-tuned the stories260K language model and built a compiler to pack its 6-bit weights. The simulated system translated English commands into packets that drove a physical DYNAMIXEL AX‑12W servo.</p>
             <dl class="metrics">
               <div><dt>Throughput gain</dt><dd>5.70×</dd></div>
               <div><dt>Latency reduction</dt><dd>7.52%</dd></div>
@@ -85,7 +94,7 @@
             </details>
           </div>
         </article>
-        <article class="row project-entry" aria-labelledby="npu-title">
+        <article class="row project-entry" tabindex="-1" id="matrix-npu" aria-labelledby="npu-title">
           <figure class="project-image floorplan-image" id="npu-floorplan">
             <img src="npu-floorplan-review.png" width="960" height="840" alt="A rectangular core surrounded by I/O pads on all four sides">
             <figcaption>Core and I/O pad placement, redrawn from the Nitro-SoC layout.</figcaption>
@@ -121,7 +130,7 @@
             </details>
           </div>
         </article>
-        <article class="row project-entry" id="matrix-slave" aria-labelledby="matrix-slave-title">
+        <article class="row project-entry" tabindex="-1" id="matrix-slave" aria-labelledby="matrix-slave-title">
           <div class="title-line">
             <h3 id="matrix-slave-title">2×2 Matrix Multiplication Slave with a Shared Booth MAC</h3>
             <span class="meta">Team project · <time datetime="2026-10">Oct 2026</time></span>
@@ -148,7 +157,7 @@
             </details>
           </div>
         </article>
-        <article class="row project-entry" id="ai-vision-eod" aria-labelledby="ai-vision-eod-title">
+        <article class="row project-entry" tabindex="-1" id="ai-vision-eod" aria-labelledby="ai-vision-eod-title">
           <div class="project-image rover-image" id="dice2">
             <img src="rover.jpg?v=709f8810" width="1280" height="721" loading="lazy" decoding="async" alt="Three-quarter view of the tracked robot with its gripper extended to the left above the blue chassis and black tracks">
           </div>

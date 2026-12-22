@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://csh030221.github.io/">
   <title>Seung-Hee Cho — Electronic Engineering</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=ax16-title">
+  <link rel="stylesheet" href="style.css?v=wake-up-1">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
@@ -54,6 +54,7 @@
             <li><a href="#matrix-npu">12-bit Matrix NPU</a></li>
             <li><a href="#matrix-slave">2×2 Matrix Booth MAC</a></li>
             <li><a href="#ai-vision-eod">RISC-V Vision Rover</a></li>
+            <li><a href="#wake-up">Two-Stage Wake-Up System</a></li>
           </ol>
         </div>
       </div>
@@ -186,6 +187,33 @@
                 <p>The RISC-V core shares a 16 KiB address space for instructions and data. Two synchronized RAM copies allow an instruction fetch and a data read in the same cycle. The complete design used 5,123 of the FPGA’s 33,216 logic elements.</p>
                 <h4>Bench and simulation results</h4>
                 <p>Our team observed two consecutive pickups in each of three runs with an earlier calibration. For the 190 mm calibration, four RTL simulations exercised the compiled firmware with camera and actuator models, including stops during approach and return.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="row project-entry" tabindex="-1" id="wake-up" aria-labelledby="wake-up-title">
+          <figure class="project-image floorplan-image wake-demo">
+            <video controls playsinline muted preload="none" width="768" height="576" poster="projects/wake-up/prototype.jpg" aria-label="Mobile alarm prototype in operation" aria-describedby="wake-demo-caption">
+              <source src="projects/wake-up/demo.mp4" type="video/mp4">
+              <a href="projects/wake-up/demo.mp4">Watch the mobile alarm demonstration</a>
+            </video>
+            <figcaption id="wake-demo-caption">Prototype demonstration · 12 seconds, silent. The user sets the alarm, follows the robot and presses the yellow button to stop it.</figcaption>
+          </figure>
+          <div>
+            <div class="title-line">
+              <h3 id="wake-up-title">Two-Stage Wake-Up System with a Mobile Alarm and Exercise Station</h3>
+              <span class="meta">Adventure Design · Year 2 · <time datetime="2025-09">Fall 2025</time></span>
+            </div>
+            <p class="award"><strong>Best Project Award <span lang="ko">(최우수상)</span></strong> · <time datetime="2026-02-13">Feb 13, 2026</time><br><span>Dean of the College of Electronics and Information, Kyung Hee University</span></p>
+            <p>I developed the mobile robot and the alarm clock as part of a six-person team. When the alarm sounds, the robot drives away. Pressing its yellow button stops the robot and activates the exercise station. The alarm keeps ringing until the station detects five push-ups or a 10‑second plank.</p>
+            <a class="print-only" href="https://csh030221.github.io/#wake-up">Watch the 12-second prototype demo</a>
+            <details>
+              <summary><span class="closed">Show control and power design</span><span class="opened">Hide control and power design</span><i aria-hidden="true"></i></summary>
+              <div class="detail">
+                <h4>Alarm and motion control</h4>
+                <p>I used an Arduino Nano and a DS3231 real-time clock to sound the alarm and start the robot over a wired serial link. An Arduino Uno drives two DYNAMIXEL AX motors and uses four ultrasonic sensors to avoid obstacles. The clock communicates with the exercise station via HC-12 radio.</p>
+                <h4>Power supply testing</h4>
+                <p>To prevent motor loads from resetting the clock, we gave it a separate 9 V battery.</p>
               </div>
             </details>
           </div>

@@ -73,8 +73,8 @@
             <p>Dean of the College of Electronics and Information, Kyung Hee University</p>
             <a href="#wake-up">Two-Stage Wake-Up System with a Mobile Alarm and Exercise Station</a>
           </div>
-          <a class="certificate" href="https://csh030221.github.io/projects/wake-up/adventure-design-award.jpg" target="_blank" rel="noopener" aria-label="View the redacted award certificate in Korean (opens in a new tab)">
-            <img src="projects/wake-up/adventure-design-award.jpg" width="1829" height="2420" alt="Seung-Hee Cho’s Adventure Design award certificate with other recipients’ names redacted">
+          <a class="certificate" href="https://csh030221.github.io/projects/wake-up/adventure-design-award.jpg?v=81ab47a4" target="_blank" rel="noopener" aria-label="View the team award certificate in Korean (opens in a new tab)">
+            <img src="projects/wake-up/adventure-design-award.jpg?v=81ab47a4" width="1829" height="2420" alt="Adventure Design Best Project Award certificate listing all six team members">
             <span>View certificate <span aria-hidden="true">↗</span></span>
           </a>
         </article>
@@ -224,13 +224,13 @@
               <span class="meta">Adventure Design · Year 2 · <time datetime="2025-09">Fall 2025</time></span>
             </div>
             <p class="award"><a href="#awards">Best Project Award <span lang="ko">(최우수상)</span></a></p>
-            <p>I developed the mobile robot and the alarm clock as part of a six-person team. When the alarm sounds, the robot drives away. Pressing its yellow button stops the robot and activates the exercise station. The alarm keeps ringing until the station detects five push-ups or a 10‑second plank.</p>
+            <p>My main role on our six-person team was to build the drive system and integrate the hardware for an Arduino Uno–based mobile robot. I also helped develop the alarm. When the alarm sounds, the robot drives away. Pressing its yellow button stops the robot and activates the exercise station. The alarm stops after five push-ups or a 10-second plank.</p>
             <a class="print-only" href="https://csh030221.github.io/#wake-up">Watch the 12-second prototype demo</a>
             <details>
-              <summary><span class="closed">Show control and power design</span><span class="opened">Hide control and power design</span><i aria-hidden="true"></i></summary>
+              <summary><span class="closed">Show drive hardware and power supply</span><span class="opened">Hide drive hardware and power supply</span><i aria-hidden="true"></i></summary>
               <div class="detail">
-                <h4>Alarm and motion control</h4>
-                <p>I used an Arduino Nano and a DS3231 real-time clock to sound the alarm and start the robot over a wired serial link. An Arduino Uno drives two DYNAMIXEL AX motors and uses four ultrasonic sensors to avoid obstacles. The clock communicates with the exercise station via HC-12 radio.</p>
+                <h4>Drive system and control hardware</h4>
+                <p>The Uno controls two DYNAMIXEL AX motors and uses four ultrasonic sensors to avoid obstacles. The alarm module uses an Arduino Nano and a DS3231 real-time clock. It starts the robot over a wired serial link and communicates with the exercise station via HC-12 radio.</p>
                 <h4>Power supply testing</h4>
                 <p>To prevent motor loads from resetting the clock, we gave it a separate 9 V battery.</p>
               </div>

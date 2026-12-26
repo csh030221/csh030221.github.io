@@ -35,7 +35,7 @@
         <div class="bio">
           <p class="standing-label">Undergraduate</p>
           <p class="affiliation">Electronic Engineering <span>·</span> Kyung Hee University</p>
-          <p class="summary">I design digital hardware for machine learning and robotics. I designed the signed multiplier in a 12-bit matrix NPU, then led the design of a 16-core system that turns English commands into servo packets. My other work includes a shared Booth MAC and a RISC-V FPGA rover with embedded C firmware.</p>
+          <p class="summary">I design digital hardware for machine learning and robotics. I designed the signed multiplier for a 12-bit matrix NPU and later built a compiler to run a Transformer on 16 of these cores. My other projects include a shared Booth MAC and a RISC-V FPGA rover.</p>
           <div class="contacts">
             <a href="mailto:csh030221@khu.ac.kr">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
@@ -91,9 +91,9 @@
               <h3 id="ax16-title">A <span>16-Core</span> NPU Board for <span>Natural-Language</span> Control of the DYNAMIXEL <span>AX-12A</span> Motor via Standalone Inference with a <span>stories260K-Based</span> <span>Language Model</span></h3>
               <span class="meta">Team project · <time datetime="2026-11">Nov</time>–<time datetime="2026-12">Dec 2026</time></span>
             </div>
-            <p>I led the architecture, board RTL and physical design for a six-person team. I organized 16 NPUs into four DMA groups sharing a six-port SRAM model. I fine-tuned the stories260K language model and built a compiler to pack its 6-bit weights. The board targets the AX‑12A. In our bench test, the simulated board translated English commands into packets that drove an AX‑12W servo.</p>
+            <p>I led the architecture, RTL and physical design for a six-person team. I fine-tuned the pretrained stories260K model on my PC using PyTorch and 3,996 English sentences, then quantized the weights to INT6. My compiler maps all five Transformer layers to our CPU and NPU instruction sets. In a bench test, packets from the simulated board drove a physical AX‑12W servo.</p>
             <dl class="metrics">
-              <div><dt>Throughput gain</dt><dd>5.70×</dd></div>
+              <div><dt>DMA speedup</dt><dd>5.70×</dd></div>
               <div><dt>Latency reduction</dt><dd>7.52%</dd></div>
               <div><dt>Correct commands</dt><dd>60/61</dd></div>
               <div><dt>DRC/LVS passes</dt><dd>26/26</dd></div>
@@ -102,14 +102,16 @@
               <a href="https://github.com/csh030221/16-core-npu-motor-control" aria-label="View the 16-core NPU project on GitHub">View project on GitHub</a>
             </div>
             <details>
-              <summary><span class="closed">Show inference and verification results</span><span class="opened">Hide inference and verification results</span><i aria-hidden="true"></i></summary>
+              <summary><span class="closed">Show model mapping and verification results</span><span class="opened">Hide model mapping and verification results</span><i aria-hidden="true"></i></summary>
               <div class="detail">
-                <h4>Memory arbitration and firmware</h4>
-                <p>I developed the CPU and NPU instruction sets and assembler. The arbiter allows concurrent reads of the same row and serializes conflicting writes. At 512 rows per stream, six ports increased transfer throughput 5.70×. Across 16 inputs, mean inference time fell from 1.695 to 1.568 seconds, calculated from RTL cycle counts at 75 ns per cycle.</p>
-                <h4>Language model and command checks</h4>
-                <p>I trained the classifier on 3,996 sentences covering 15 motor commands and a reject class. The 6-bit model identified 55 of 61 test intents. Firmware rejected five invalid requests, bringing final command accuracy to 60/61. On 40 additional sentences, 38 final commands were correct.</p>
+                <h4>Mapping the model to 16 cores</h4>
+                <p>I designed both ISAs and the assembler. The compiler emits CPU control code, DMA descriptors and NPU kernels. Four groups of four NPUs run the kernels using two INT6 weights per 12-bit word.</p>
+                <h4>Inference and command checks</h4>
+                <p>In software tests across 15 motor intents and a reject class, the INT6 model classified 55/61 inputs correctly. Firmware checks raised the final score to 60/61 correct commands, with 38/40 on a second set.</p>
+                <h4>Memory performance</h4>
+                <p>At 512 rows per stream, six SRAM ports delivered 5.70× the throughput of one port. Mean inference time for 16 inputs fell from 1.695 to 1.568 s at a simulated 75 ns per cycle.</p>
                 <h4>ASIC implementation and motor demonstration</h4>
-                <p>We routed 26 support designs in 500 nm CMOS with a 28-pin limit per chip. The gate-level simulation paired these designs with 16 synthesized NPU cores and memory models. Our UVM tests matched all 150 output words across 25 cases. I relayed Verilator output through a U2D2 interface and observed about 90° of servo rotation. We did not capture the final position reading.</p>
+                <p>We routed 26 support designs in 500 nm CMOS within 28 pins per chip and simulated them with 16 synthesized NPUs. UVM matched all 150 output words across 25 cases. I relayed simulated packets via U2D2 and observed about 90° of rotation. We could not read the final position.</p>
               </div>
             </details>
           </div>
@@ -241,7 +243,7 @@
       <section id="skills" class="row">
         <h2>Technical skills</h2>
         <dl class="skills">
-          <div><dt>Hardware and software co-design</dt><dd>Built a multi-chip SystemVerilog design with four DMA groups and six-port memory arbitration. Developed a Python assembler and a compiler for 6-bit transformer weights, then connected Verilator to a physical servo.</dd></div>
+          <div><dt>Hardware and software co-design</dt><dd>Designed a multi-chip SystemVerilog system with six-port SRAM arbitration. Wrote a Python assembler and a compiler that maps Transformer inference to 16 NPU cores and schedules DMA transfers.</dd></div>
           <div><dt>Arithmetic RTL</dt><dd>Designed a signed 6 × 6-bit Baugh–Wooley multiplier in SystemVerilog with a Dadda reduction tree. On a separate matrix accelerator, I co-designed a datapath that shares one radix-2 Booth MAC across eight products.</dd></div>
           <div><dt>Functional verification</dt><dd>Checked all 4,096 multiplier input pairs in Icarus Verilog and compared NPU memory writes with a Python instruction-set model. For the matrix slave, a SystemVerilog scoreboard checked 1,268 result matrices and return addresses in ModelSim.</dd></div>
           <div><dt>Post-route static timing analysis</dt><dd>On the 12-bit NPU, our team traced the smallest setup and hold margins across five reported paths per check. We checked the SRAM address output against its I/O delay budget at the slow corner and register-file feedback against the hold requirement at the fast corner.</dd></div>

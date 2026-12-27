@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://csh030221.github.io/">
   <title>Seung-Hee Cho — Electronic Engineering</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=awards-1">
+  <link rel="stylesheet" href="style.css?v=coursework-1">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
@@ -17,11 +17,11 @@
     <div class="wrap bar">
       <h1 class="identity"><a href="#top">Seung-Hee Cho</a></h1>
       <nav aria-label="Main">
-        <a href="#top" aria-current="location">Profile</a>
-        <a href="#awards">Awards</a>
+        <a href="#top" aria-current="location">Education</a>
+        <a href="#coursework">Coursework</a>
         <a href="#projects">Projects</a>
+        <a href="#awards">Awards</a>
         <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
       </nav>
       <button type="button" class="print" id="print">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6zM18 12h1"/></svg>
@@ -30,11 +30,24 @@
     </div>
   </header>
   <main id="main">
-    <section id="profile" class="hero" aria-label="Profile">
+    <section id="profile" class="hero" aria-label="Education and profile">
       <div class="wrap intro">
-        <div class="bio">
-          <p class="standing-label">Undergraduate</p>
+        <div class="bio" id="education">
+          <p class="standing-label">Undergraduate <span>2022 – Present</span></p>
           <p class="affiliation">Electronic Engineering <span>·</span> Kyung Hee University</p>
+          <p class="college">College of Electronics and Information</p>
+          <dl class="academic-record">
+            <div>
+              <dt>Overall GPA</dt>
+              <dd>3.955 <span>/ 4.30</span></dd>
+              <dd class="grade-note">111 graded credits</dd>
+            </div>
+            <div>
+              <dt>Major GPA</dt>
+              <dd>4.025 <span>/ 4.30</span></dd>
+              <dd class="grade-note">85 credits including foundation courses</dd>
+            </div>
+          </dl>
           <p class="summary">I design digital hardware for machine learning and robotics. I designed the signed multiplier for a 12-bit matrix NPU and later built a compiler to run a Transformer on 16 of these cores. My other projects include a shared Booth MAC and a RISC-V FPGA rover.</p>
           <div class="contacts">
             <a href="mailto:csh030221@khu.ac.kr">
@@ -61,23 +74,16 @@
       </div>
     </section>
     <div class="wrap cv">
-      <section id="awards" tabindex="-1" aria-labelledby="awards-title">
-        <h2 id="awards-title">Awards</h2>
-        <article class="award-entry" aria-labelledby="adventure-award">
-          <div class="award-event">
-            <time datetime="2026-02-13">Feb 13, 2026</time>
-            <span>Adventure Design <span>· </span><time datetime="2025-09">Fall 2025</time></span>
-          </div>
-          <div class="award-copy">
-            <h3 id="adventure-award">Best Project Award <span lang="ko">(최우수상)</span></h3>
-            <p>Dean of the College of Electronics and Information, Kyung Hee University</p>
-            <a href="#wake-up">Two-Stage Wake-Up System with a Mobile Alarm and Exercise Station</a>
-          </div>
-          <a class="certificate" href="https://csh030221.github.io/projects/wake-up/adventure-design-award.jpg?v=900674ed" target="_blank" rel="noopener" aria-label="View the team award certificate in Korean (opens in a new tab)">
-            <img src="projects/wake-up/adventure-design-award.jpg?v=900674ed" width="1829" height="2420" alt="Adventure Design Best Project Award certificate listing all six team members">
-            <span>View certificate <span aria-hidden="true">↗</span></span>
-          </a>
-        </article>
+      <section id="coursework" tabindex="-1" aria-labelledby="coursework-title">
+        <h2 id="coursework-title">Selected coursework</h2>
+        <ul class="courses">
+          <li><span>Digital Circuit Design and Language</span><strong>A+</strong></li>
+          <li><span>Digital Integrated Circuit Modeling Experiments</span><strong>A+</strong></li>
+          <li><span>Logic Circuit</span><strong>A+</strong></li>
+          <li><span>Computer Architecture</span><strong>A+</strong></li>
+          <li><span>Electronic Circuits 1</span><strong>A+</strong></li>
+          <li><span>Semiconductor Engineering</span><strong>A+</strong></li>
+        </ul>
       </section>
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Selected projects</h2>
@@ -240,6 +246,24 @@
           </div>
         </article>
       </section>
+      <section id="awards" tabindex="-1" aria-labelledby="awards-title">
+        <h2 id="awards-title">Awards</h2>
+        <article class="award-entry" aria-labelledby="adventure-award">
+          <div class="award-event">
+            <time datetime="2026-02-13">Feb 13, 2026</time>
+            <span>Adventure Design <span>· </span><time datetime="2025-09">Fall 2025</time></span>
+          </div>
+          <div class="award-copy">
+            <h3 id="adventure-award">Best Project Award <span lang="ko">(최우수상)</span></h3>
+            <p>Dean of the College of Electronics and Information, Kyung Hee University</p>
+            <a href="#wake-up">Two-Stage Wake-Up System with a Mobile Alarm and Exercise Station</a>
+          </div>
+          <a class="certificate" href="https://csh030221.github.io/projects/wake-up/adventure-design-award.jpg?v=900674ed" target="_blank" rel="noopener" aria-label="View the team award certificate in Korean (opens in a new tab)">
+            <img src="projects/wake-up/adventure-design-award.jpg?v=900674ed" width="1829" height="2420" alt="Adventure Design Best Project Award certificate listing all six team members">
+            <span>View certificate <span aria-hidden="true">↗</span></span>
+          </a>
+        </article>
+      </section>
       <section id="skills" class="row">
         <h2>Technical skills</h2>
         <dl class="skills">
@@ -250,17 +274,6 @@
           <div><dt>Physical design and verification</dt><dd>Our NPU team used Nitro-SoC for floorplanning, clock-tree synthesis and routing. We checked the layout with Calibre DRC and LVS, then used Calibre xRC and Eldo to simulate reset and clock behavior with extracted parasitics.</dd></div>
           <div><dt>FPGA and embedded C</dt><dd>Integrated the five-stage RISC-V SoC on a Cyclone II FPGA with a HuskyLens camera and DYNAMIXEL AX-12A servos. Tested the compiled C control firmware in Verilator with simulated camera and actuator feedback.</dd></div>
         </dl>
-      </section>
-      <section id="education" class="row">
-        <h2>Education</h2>
-        <div>
-          <div class="title-line">
-            <h3>Kyung Hee University</h3>
-            <span class="meta">2022 – Present</span>
-          </div>
-          <p>Department of Electronic Engineering<br>College of Electronics and Information</p>
-          <p class="standing">Undergraduate</p>
-        </div>
       </section>
     </div>
   </main>

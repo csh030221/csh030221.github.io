@@ -16,7 +16,6 @@ header,.hero{background:var(--paper)}
 .bar{height:86px;display:grid;grid-template-columns:1fr auto 1fr;border-bottom:1px solid var(--light)}
 .identity{font:500 1.68rem/1.1 var(--narrow);color:var(--navy);white-space:nowrap;justify-self:start}
 .identity a:hover{text-decoration:none}
-#education .standing{font-size:1rem;color:var(--navy);font-weight:600;margin-top:10px}
 nav{gap:clamp(14px,2.1vw,34px);font:500 1.04rem var(--narrow);text-transform:uppercase;letter-spacing:.07em}
 nav a{position:relative;padding-block:10px}
 nav [aria-current]:after{content:"";position:absolute;inset:auto 0 3px;height:2px;background:var(--navy)}
@@ -71,7 +70,7 @@ summary i:after{transform:rotate(90deg)}
 details[open] .opened{display:inline}
 h4,.skills dt{font-weight:600;color:#21334c}
 .detail h4{margin-top:20px}
-.detail p,#education p{margin-top:4px}
+.detail p{margin-top:4px}
 .skills div{display:grid;grid-template-columns:minmax(170px,32%) 1fr;gap:12px;padding-block:12px}
 .skills div:first-child{padding-top:4px}
 .skills div+div{border-top:1px solid var(--light)}
@@ -166,7 +165,6 @@ footer{border-top:1px solid #d6dce4;padding:23px 0 30px}
   .print-only{display:inline}
   body{font:9.75pt/1.29 Arial,sans-serif;color:#172638}
   .wrap,.intro{width:100%;max-width:none}
-  #education .standing{font-size:10pt;margin-top:1mm}
   .hero{background:white}
   .intro{text-align:left;padding:0 0 5mm}
   .intro{display:grid;grid-template-columns:minmax(0,1fr) 52mm;gap:7mm}
@@ -196,7 +194,6 @@ footer{border-top:1px solid #d6dce4;padding:23px 0 30px}
   .metrics dt,.meta{font-size:9pt}
   .detail h4{margin:2mm 0 0}
   #skills{break-inside:auto;padding-block:2mm}
-  #education{padding-block:2mm 0}
   .skills div,.skills div:first-child{grid-template-columns:26% 1fr;padding:.75mm 0;break-inside:avoid}
 }
 .wake-demo video{display:block;width:100%;height:auto;aspect-ratio:4/3;background:var(--coal)}
@@ -221,11 +218,6 @@ footer{border-top:1px solid #d6dce4;padding:23px 0 30px}
   :is(#ai-vision-eod,#wake-up) .detail h4::after{content:". "}
   :is(#ai-vision-eod,#wake-up) .detail h4:not(:first-child)::before{content:"\A";white-space:pre}
   .skills div,.skills div:first-child{grid-template-columns:23% 1fr;gap:3mm;padding:.55mm 0}
-  #education{display:grid;grid-template-columns:23% 1fr;gap:3mm;align-items:baseline}
-  #education>div{display:grid;grid-template-columns:1fr auto;align-items:baseline}
-  #education .title-line{grid-column:1/-1}
-  #education h3{font-size:13pt}
-  #education p,#education .standing{font-size:9pt}
   #wake-up .print-only{display:inline-block;font-size:9pt;color:var(--navy);font-weight:bold;text-decoration:underline}
 }
 #awards h2{font:500 1.05rem/1.3 var(--narrow);text-transform:uppercase;letter-spacing:.12em;margin:0 0 18px}
@@ -281,6 +273,61 @@ footer{border-top:1px solid #d6dce4;padding:23px 0 30px}
   .certificate img{width:15mm;box-shadow:none}
   #projects{padding-top:3mm}
   #wake-up .award{display:none}
+}
+.standing-label span{padding-left:12px;letter-spacing:.04em;color:#50637d}
+.college{margin-top:3px;color:#526072;font-size:.96rem}
+.academic-record{display:flex;gap:clamp(28px,4vw,60px);margin-top:20px}
+.academic-record>div:first-child{flex-shrink:0}
+.academic-record dt{font-size:.9rem;font-weight:600;color:var(--ink)}
+.academic-record dt+dd{font:500 2rem/1.14 var(--narrow);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--navy)}
+.academic-record dd span{font-size:1.14rem;color:#566984}
+.grade-note{font-size:.84rem;color:#526072;line-height:1.35;margin-top:3px;text-wrap:pretty}
+#coursework h2{font:500 1.05rem/1.3 var(--narrow);text-transform:uppercase;letter-spacing:.12em;margin:0 0 16px}
+.courses{display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);column-gap:6%;padding:0;margin:0;list-style:none}
+.courses li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--light);line-height:1.45}
+.courses li:nth-child(3n+1){border-top:1px solid var(--light)}
+.courses strong{color:var(--navy);font-weight:600}
+@media screen and (min-width:821px){
+  .intro{padding-block:clamp(32px,3.5vw,52px)}
+  .project-index a{padding-block:clamp(15px,1.4vw,21px)}
+}
+@media screen and (min-width:821px) and (max-width:1060px){
+  .bar{grid-template-columns:auto minmax(0,1fr) auto;gap:12px}
+  nav{justify-content:center;gap:1.65vw;font-size:.96rem;letter-spacing:.055em}
+}
+@media screen and (max-width:820px){
+  .academic-record{justify-content:center}
+  .courses{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:auto}
+  .courses li:nth-child(4){border-top:0}
+}
+@media screen and (max-width:540px){
+  .college{font-size:.87rem}
+  .standing-label{font-size:.99rem}
+  .academic-record{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .academic-record dt+dd{font-size:1.8rem}
+  .grade-note{font-size:.79rem;text-wrap:balance}
+  .courses li{font-size:.96rem}
+}
+@media print{
+  .intro{padding-bottom:2.5mm}
+  .summary{line-height:1.27;text-wrap:pretty;font-size:9.75pt}
+  .contacts{gap:3mm}
+  .contacts a{gap:1.2mm;font-size:8.75pt}
+  #ax16{font-size:9.5pt;padding-bottom:2mm}
+  #ax16 .detail h4{margin-top:1.6mm}
+  #ax16 .detail p{margin-top:.7mm;line-height:1.23}
+  .college{font-size:9pt}
+  .academic-record{margin:2mm 0;gap:8mm}
+  .academic-record dt{display:inline-block;font-size:9pt;margin-right:1mm}
+  .academic-record dt+dd{display:inline-block;font-size:13pt}
+  .academic-record dd span{font-size:10pt}
+  .grade-note{font-size:8pt;margin:0}
+  #coursework{break-inside:avoid}
+  #coursework h2{font-size:12pt;line-height:1.1;letter-spacing:.085em;margin:0 0 1mm}
+  .courses{column-gap:6mm;grid-template-columns:1.22fr 1fr}
+  .courses li{font-size:9pt;line-height:1.2;padding:.7mm 0;gap:1mm}
+  #awards{padding-top:1mm}
+  #skills{border-top:0}
 }
 .skip{position:fixed;left:-9999px;top:0;background:white;padding:12px;z-index:2}
 .skip:focus{left:0}

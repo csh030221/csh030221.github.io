@@ -50,8 +50,8 @@
           </dl>
           <div class="summary">
             <h2>SystemVerilog RTL design and FPGA integration</h2>
-            <p>I designed a <a href="#matrix-npu">12-bit NPU</a> controller and signed multiplier and tested all 4,096 operand pairs. For our <a href="#ax16">16-core board</a>, I proposed six SRAM ports. Mean inference latency fell 7.52% across 16 inputs in RTL simulation.</p>
-            <p>On our <a href="#ai-vision-eod">RISC-V rover</a>, I integrated a camera and nine servos with a Cyclone&nbsp;II FPGA and tested the full pickup sequence.</p>
+            <p>I designed the <a href="#matrix-npu">12-bit NPU</a> instruction set and built its datapath with one multiplier and one adder. To debug SRAM bus timing, I compared QuestaSim waveforms with my own cycle-by-cycle signal table.</p>
+            <p>I proposed six SRAM ports for our <a href="#ax16">16-core board</a>. On our <a href="#ai-vision-eod">RISC-V rover</a>, I integrated a camera and nine servos with a Cyclone&nbsp;II FPGA.</p>
           </div>
           <div class="contacts">
             <a href="mailto:csh030221@khu.ac.kr">
@@ -141,7 +141,7 @@
             </div>
             <dl class="project-roles">
               <div><dt>Overview</dt> <dd>Our team designed a 12-bit NPU that processes matrix operations in 2×2 tiles. MOAFAB’s My Chip program <strong>selected the design for fabrication and approved it for tapeout</strong> in December 2026.</dd></div>
-              <div><dt>My role</dt> <dd>I designed the control FSM and signed multiplier, wrote most of the RTL and tested all 4,096 multiplier input pairs. After reviewing synthesis timing, I proposed removing the 12-bit product register while retaining the accumulator.</dd></div>
+              <div><dt>My role</dt> <dd>I designed the 16-instruction ISA and the domain-specific architecture (DSA) around one multiplier, one adder and a bidirectional SRAM bus. I implemented the decoder, control FSM and signed multiplier in SystemVerilog and debugged the bus timing in QuestaSim.</dd></div>
             </dl>
             <dl class="metrics" aria-label="Team results">
               <div><dt>Post-route clock period</dt><dd>65 ns</dd></div>
@@ -153,16 +153,16 @@
               <a href="https://github.com/csh030221/12bit-matrix-npu-etri-500nm" aria-label="View the matrix NPU on GitHub">View project on GitHub</a>
             </div>
             <details>
-              <summary><span class="closed">Show controller timing and multiplier checks</span><span class="opened">Hide controller timing and multiplier checks</span><i aria-hidden="true"></i></summary>
+              <summary><span class="closed">Show datapath design and SRAM bus debugging</span><span class="opened">Hide datapath design and SRAM bus debugging</span><i aria-hidden="true"></i></summary>
               <div class="detail">
-                <h4>Scheduling the matrix operation</h4>
-                <p>I drew the controller’s state and timing diagrams and designed a signed 6 × 6-bit Baugh–Wooley multiplier with a Dadda tree. MMULSW uses one datapath for eight multiply–accumulate steps and four SRAM stores in 12 execution cycles.</p>
-                <h4>Debugging at the cycle level</h4>
-                <p>I traced control errors to the first failing cycle in QuestaSim. Our gate-level simulation with SDF delays exercised all 16 instructions and checked 17 SRAM writes.</p>
-                <h4>Timing after register removal</h4>
-                <p>At a 50 ns clock period, the critical path through the multiplier and adder met setup timing with +3.901 ns slack. Oasys-RTL mapped the core to 1,052 cells, including 158 flip-flops.</p>
-                <h4>Full-chip timing and layout</h4>
-                <p>After our team split the core’s bidirectional bus into separate input and output paths, synthesized cell area fell 1.27%, from 641,549 to 633,370 µm². The routed design met timing at 65 ns with 158 clock sinks. Calibre reported zero violations across 209 DRC checks and matched all 28 ports in LVS.</p>
+                <h4>One multiplier and one adder for scalar and matrix instructions</h4>
+                <p>I scheduled MMULSW so each output takes two multiply–accumulate cycles and one store. During the store, the accumulator drives the bus while the same adder computes the SRAM address. The controller completes all four outputs in 12 cycles, then fetches the next instruction.</p>
+                <h4>Debugging bidirectional SRAM bus timing in QuestaSim</h4>
+                <p>I drew the block diagram by hand and used it to tabulate each signal’s expected value for every clock cycle. For a store (SW), I checked inout_sw, memwrite, sram_addr and data_bus as the NPU took control of the bus for the write and released it for the next fetch. I traced unexpected X or Z values and corrupted words back to the first cycle that differed from the table, then fixed the control logic.</p>
+                <h4>Multiplier verification and timing optimization</h4>
+                <p>I designed a signed 6 × 6-bit Baugh–Wooley multiplier with a Dadda tree and verified all 4,096 input pairs. I proposed removing the 12-bit product register while keeping the accumulator. The multiply–add path met the 50 ns synthesis constraint with +3.901 ns setup slack.</p>
+                <h4>Physical design and gate-level verification</h4>
+                <p>After our team split the core’s bus interface into input and output paths, synthesized cell area fell 1.27%, from 641,549 to 633,370 µm². The routed design met timing at 65 ns. Calibre reported 0 violations in 209 DRC checks and matched 28/28 LVS ports. Gate-level simulation with SDF delays covered all 16 instructions and verified 17 SRAM writes.</p>
               </div>
             </details>
           </div>
@@ -175,7 +175,7 @@
           <div>
             <dl class="project-roles">
               <div><dt>Overview</dt> <dd>Our accelerator multiplies two 2×2 matrices. It met the 62.5 MHz synthesis target within a 250,000 µm² area budget and passed all 1,268 cases in both RTL and gate-level simulation.</dd></div>
-              <div><dt>My role</dt> <dd>I led the Booth MAC design, wrote most of the SystemVerilog RTL and ran functional tests. I proposed sharing one MAC across eight products and reusing operand registers to store 24 of the 32 result bits.</dd></div>
+              <div><dt>My role</dt> <dd>I drew the block diagram and proposed sharing one Booth MAC across eight products. I wrote most of the SystemVerilog RTL, ran the first functional tests and used waveforms to debug the control logic.</dd></div>
             </dl>
             <dl class="metrics" aria-label="Team results">
               <div><dt>Synthesis target</dt><dd>62.5 MHz</dd></div>
@@ -190,7 +190,7 @@
               <summary><span class="closed">Show register reuse and synthesis results</span><span class="opened">Hide register reuse and synthesis results</span><i aria-hidden="true"></i></summary>
               <div class="detail">
                 <h4>Reusing registers after the last read</h4>
-                <p>Only the first result needs a dedicated 8-bit register. The other three reuse operand storage. Our team also removed unnecessary resets. Across revisions, mapped cell area fell from at least 300,000 to 246,989 µm² for 421 cells, leaving 3,011 µm² under budget.</p>
+                <p>I identified when each operand was read for the last time and reused its register for a result. Only one of four outputs needed a dedicated 8-bit register. Our team also removed unnecessary resets. Across revisions, mapped cell area fell from at least 300,000 to 246,989 µm² for 421 cells, leaving 3,011 µm² under budget.</p>
                 <h4>Sharing the adder</h4>
                 <p>One 8-bit adder handles both radix-2 Booth steps and accumulation. It computes candidate sums for both carry inputs and selects the result in stages. For the only positive overflow case, two products of (−8) × (−8) sum to +128, which the output logic clamps to +127.</p>
                 <h4>Timing and test coverage</h4>
@@ -286,12 +286,13 @@
       <section id="skills" class="row">
         <h2>Technical skills</h2>
         <dl class="skills">
-          <div><dt>RTL architecture</dt><dd>I organized 16 NPU cores into four DMA clusters and specified row-level arbitration for six SRAM ports. Six independent streams achieved 5.70× the single-port throughput in RTL simulation.</dd></div>
-          <div><dt>FPGA system integration</dt><dd>I integrated a HuskyLens camera and nine servos with a Cyclone II RISC-V SoC. FPGA logic handles UART timing while C firmware checks gripper load.</dd></div>
-          <div><dt>SystemVerilog RTL</dt><dd>I designed a multi-cycle controller for a 16-instruction NPU and a signed Baugh–Wooley multiplier with a Dadda tree. I wrote most of the RTL for both matrix designs.</dd></div>
-          <div><dt>Datapath optimization</dt><dd>I used static timing analysis to assess register removal in the NPU. For the Booth MAC, I identified when operand registers could store three of four results.</dd></div>
-          <div><dt>ISA and tool specifications</dt><dd>I specified how to map five Transformer layers to CPU and NPU instructions. I defined requirements for the Python assembler and compiler and reviewed their implementation.</dd></div>
-          <div><dt>Functional verification</dt><dd>I traced failing cycles in QuestaSim and tested both matrix designs. Our gate-level UVM tests matched 150/150 output words across 25 commands and caught all three injected faults.</dd></div>
+          <div><dt>RTL and ISA design</dt><dd>I drew the block diagrams and wrote most of the SystemVerilog RTL for two matrix accelerators. I designed nine scalar and seven matrix instructions and implemented the NPU controller.</dd></div>
+          <div><dt>Waveform debugging</dt><dd>I built a timing table from my hand-drawn block diagram. In QuestaSim, I compared expected and observed signal values cycle by cycle to isolate and fix SRAM bus control errors that caused unexpected X/Z values or corrupted data.</dd></div>
+          <div><dt>Datapath optimization</dt><dd>I used one multiplier and one adder for matrix operations and reused the adder for scalar arithmetic and SRAM addressing. In the Booth MAC, operand registers hold 24 of 32 result bits.</dd></div>
+          <div><dt>FPGA integration</dt><dd>I integrated a HuskyLens camera and nine servos with a Cyclone II RISC-V SoC. FPGA logic handles UART timing while C firmware checks gripper load.</dd></div>
+          <div><dt>Memory architecture</dt><dd>I organized 16 NPU cores into four DMA clusters and specified row-level arbitration for six SRAM ports. Mean inference latency fell 7.52% across 16 inputs in RTL simulation.</dd></div>
+          <div><dt>Compiler specifications</dt><dd>I specified how to map five Transformer layers to CPU and NPU instructions. I defined requirements for the Python assembler and compiler and reviewed their implementation.</dd></div>
+          <div><dt>Functional verification</dt><dd>I ran the initial RTL tests for both matrix designs. Our 16-core UVM tests matched 150/150 output words across 25 commands and detected all three injected faults.</dd></div>
           <div><dt>ASIC implementation</dt><dd>I reviewed timing after place and route, traced routing conflicts in Nitro-SoC and reran Calibre DRC and LVS. All 26 support designs passed both checks within the 28-pin limit.</dd></div>
         </dl>
       </section>

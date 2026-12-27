@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 752" width="1240" height="752" role="img" aria-labelledby="title desc">
+  <title id="title">12-bit matrix NPU functional block diagram</title>
+  <desc id="desc">The ALU core, program counter, controller, instruction register and register file share an interface to external SRAM. Data is bidirectional. Address and control are outputs. Blocks show functions only.</desc>
+  <rect width="1240" height="752" fill="#fff"/>
+  <rect width="1140" height="752" fill="#0c1925"/>
+  <rect x="16" y="16" width="452" height="338" fill="#476a30"/>
+  <rect x="16" y="145" width="452" height="209" fill="#587c37"/>
+  <rect x="16" y="368" width="452" height="130" fill="#386da4"/>
+  <rect x="482" y="16" width="365" height="222" fill="#765893"/>
+  <rect x="482" y="252" width="365" height="246" fill="#386da4"/>
+  <rect x="16" y="512" width="831" height="224" fill="#52677c"/>
+  <rect x="861" y="16" width="76" height="720" fill="#166573"/>
+  <rect x="951" y="16" width="173" height="230" fill="#19768a"/>
+  <rect x="951" y="260" width="173" height="232" fill="#19768a"/>
+  <rect x="951" y="506" width="173" height="230" fill="#19768a"/>
+  <g text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+    <text x="242" y="104" font-size="66">ALU Core</text>
+    <g font-size="45" font-weight="normal">
+      <text x="242" y="209">6 × 6-bit Multiplier</text>
+      <text x="242" y="267">12-bit Adder</text>
+      <text x="242" y="325">Accumulator</text>
+    </g>
+    <text x="242" y="449" font-size="46">Program Counter</text>
+    <text x="664.5" y="147" font-size="57">Controller</text>
+    <text font-size="55"><tspan x="664.5" y="363">Instruction</tspan><tspan x="664.5" y="427">Register</tspan></text>
+    <text x="431.5" y="649" font-size="76">Register File</text>
+    <text transform="translate(916 376) rotate(-90)" font-size="51">SRAM Interface</text>
+    <g font-size="39" font-weight="normal">
+      <text x="1037.5" y="145">Data</text>
+      <text x="1037.5" y="390">Address</text>
+      <text x="1037.5" y="635">Control</text>
+    </g>
+  </g>
+  <g fill="#ce564c">
+    <path d="M1118 131l34-31v19h50v-19l34 31-34 31v-19h-50v19z"/>
+    <path d="M1118 364h84v-19l34 31-34 31v-19h-84z"/>
+    <path d="M1118 609h84v-19l34 31-34 31v-19h-84z"/>
+  </g>
+</svg>

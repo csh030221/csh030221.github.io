@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://csh030221.github.io/">
   <title>Seung-Hee Cho — Electronic Engineering</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=matrix2x2-1">
+  <link rel="stylesheet" href="style.css?v=skills-ai-1">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
@@ -294,11 +294,12 @@
       <section id="skills" class="row">
         <h2>Technical skills</h2>
         <dl class="skills">
-          <div><dt>RTL and ISA design</dt><dd>I drew the block diagrams and wrote most of the SystemVerilog RTL for two matrix accelerators. I designed nine scalar and seven matrix instructions and implemented the NPU controller.</dd></div>
-          <div><dt>Waveform debugging</dt><dd>I built a timing table from my hand-drawn block diagram. In QuestaSim, I compared expected and observed signal values cycle by cycle to isolate and fix SRAM bus control errors that caused unexpected X/Z values or corrupted data.</dd></div>
+          <div><dt>RTL and ISA design</dt><dd>I drew block diagrams by hand and wrote most of the SystemVerilog RTL for both matrix accelerators. I designed the NPU controller and ISA with nine scalar and seven matrix instructions.</dd></div>
+          <div><dt>Waveform debugging</dt><dd>I built a timing table from my block diagram. In QuestaSim, I checked SRAM signals cycle by cycle, traced X/Z values and corrupted data to bus direction changes, and fixed the control logic.</dd></div>
           <div><dt>Datapath optimization</dt><dd>I used one multiplier and one adder for matrix operations and reused the adder for scalar arithmetic and SRAM addressing. In the Booth MAC, operand registers hold 24 of 32 result bits.</dd></div>
-          <div><dt>FPGA integration</dt><dd>I integrated a HuskyLens camera and nine servos with a Cyclone II RISC-V SoC. FPGA logic handles UART timing while C firmware checks gripper load.</dd></div>
-          <div><dt>Memory architecture</dt><dd>I organized 16 NPU cores into four DMA clusters and specified row-level arbitration for six SRAM ports. Mean inference latency fell 7.52% across 16 inputs in RTL simulation.</dd></div>
+          <div><dt>FPGA integration</dt><dd>I integrated a HuskyLens camera and nine servos with a Cyclone II RISC-V SoC. I proposed multi-frame tracking and refined the rover’s stopping position through repeated calibration trials.</dd></div>
+          <div><dt>AI-assisted development</dt><dd>Seeing other teams use clock gating on RISC-V cores led me to rethink power, performance and area (PPA) trade-offs. Midway through the 12-bit NPU project, I began using AI regularly, at first only to optimize RTL for place and route without changing circuit behavior. As we scaled to 16 cores, I used AI to automate Calibre runs so I could verify routing fixes faster.</dd></div>
+          <div><dt>Memory architecture</dt><dd>I designed four DMA clusters and specified row-level arbitration for six SRAM ports to scale from one NPU to 16 cores. Mean LLM inference latency fell 7.52% across 16 inputs in RTL simulation.</dd></div>
           <div><dt>Compiler specifications</dt><dd>I specified how to map five Transformer layers to CPU and NPU instructions. I defined requirements for the Python assembler and compiler and reviewed their implementation.</dd></div>
           <div><dt>Functional verification</dt><dd>I ran the initial RTL tests for both matrix designs. Our 16-core UVM tests matched 150/150 output words across 25 commands and detected all three injected faults.</dd></div>
           <div><dt>ASIC implementation</dt><dd>I reviewed timing after place and route, traced routing conflicts in Nitro-SoC and reran Calibre DRC and LVS. All 26 support designs passed both checks within the 28-pin limit.</dd></div>

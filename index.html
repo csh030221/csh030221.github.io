@@ -50,8 +50,8 @@
           </dl>
           <div class="summary">
             <h2>SystemVerilog RTL design and FPGA integration</h2>
-            <p>I designed the controller and signed multiplier for a <a href="#matrix-npu">12-bit NPU</a>. For the <a href="#ax16">16&#8209;core inference board</a>, I defined the cluster architecture and proposed a six&#8209;port SRAM interface.</p>
-            <p>On our <a href="#ai-vision-eod">RISC-V rover</a>, I integrated a Cyclone&nbsp;II FPGA with a camera and nine servos, then tested the robot from tag detection through pickup.</p>
+            <p>I designed a <a href="#matrix-npu">12-bit NPU</a> controller and signed multiplier and tested all 4,096 operand pairs. For our <a href="#ax16">16-core board</a>, I proposed six SRAM ports. Mean inference latency fell 7.52% across 16 inputs in RTL simulation.</p>
+            <p>On our <a href="#ai-vision-eod">RISC-V rover</a>, I integrated a camera and nine servos with a Cyclone&nbsp;II FPGA and tested the full pickup sequence.</p>
           </div>
           <div class="contacts">
             <a href="mailto:csh030221@khu.ac.kr">
@@ -103,12 +103,12 @@
             </div>
             <dl class="project-roles">
               <div><dt>Overview</dt> <dd>Our team ran a language model on a simulated 16-core board to translate English commands into DYNAMIXEL packets. We used those packets to drive a physical AX‑12W servo.</dd></div>
-              <div><dt>My role</dt> <dd>I designed the four-cluster architecture and defined the RTL interfaces. To reduce contention, I proposed replacing one shared 48-bit SRAM port with four DMA ports and separate input and output ports. I reviewed the RTL and tested the full inference path in gate-level simulation.</dd></div>
+              <div><dt>My role</dt> <dd>I designed the four-cluster architecture and defined the RTL interfaces. I proposed replacing one shared 48-bit SRAM port with four DMA ports and separate input and output ports. I reviewed the RTL and tested full inference in Verilator.</dd></div>
             </dl>
             <dl class="metrics" aria-label="Team results">
-              <div><dt>Transfer speedup</dt><dd>5.70×</dd></div>
+              <div><dt>SRAM transfer speedup</dt><dd>5.70×</dd></div>
               <div><dt>Lower inference latency</dt><dd>7.52%</dd></div>
-              <div><dt>Correct commands</dt><dd>60/61</dd></div>
+              <div><dt>Correct commands (SW)</dt><dd>60/61</dd></div>
               <div><dt>DRC/LVS passes</dt><dd>26/26</dd></div>
             </dl>
             <div class="source-links">
@@ -118,13 +118,13 @@
               <summary><span class="closed">Show memory design and inference tests</span><span class="opened">Hide memory design and inference tests</span><i aria-hidden="true"></i></summary>
               <div class="detail">
                 <h4>Runtime token selection</h4>
-                <p>I proposed using stories260K for motor control and storing the input token ID in a register. The LDTOK instruction reads the ID so the board can select the embedding address without recompiling the program.</p>
+                <p>I proposed running stories260K on the board and storing the input token ID in a register. LDTOK reads the ID so the DMA can select an embedding address without recompiling the program.</p>
                 <h4>Memory performance</h4>
-                <p>Six 512-row transfers took 542 cycles with six ports versus 3,088 with one. At a 75 ns clock period, mean simulated inference time for 16 inputs fell from 1.695 to 1.568 s.</p>
+                <p>Six independent 512-row transfers took 542 cycles with six ports versus 3,088 with a single-port limit. In a separate RTL test at 75 ns per cycle, mean inference time across 16 inputs fell from 1.695 to 1.568 s.</p>
                 <h4>Model and command accuracy</h4>
-                <p>We fine-tuned stories260K on 3,996 sentences. The INT6 model scored 55/61 across 15 commands and a reject class. Firmware checks raised the score to 60/61, with 38/40 on a second set.</p>
+                <p>We fine-tuned stories260K on 3,996 sentences. The INT6 model classified 55/61 intents correctly. With argument checks, final commands matched 60/61 test cases (98.4%) and 38/40 additional cases (95%).</p>
                 <h4>Team verification and bench test</h4>
-                <p>We simulated 26 routed 500 nm CMOS designs with 16 synthesized NPUs. UVM matched 150 words in 25 cases. I relayed packets via U2D2 and observed about 90° of rotation without a final position reading.</p>
+                <p>Our gate-level model combined 26 routed 500 nm designs and 16 synthesized NPUs. Verilator results matched 96/96 output words across 16 inputs. UVM tests covered 25 commands. I relayed packets via U2D2 and observed about 90° of rotation without a final position reading.</p>
               </div>
             </details>
           </div>
@@ -141,13 +141,13 @@
             </div>
             <dl class="project-roles">
               <div><dt>Overview</dt> <dd>Our team designed a 12-bit NPU that processes matrix operations in 2×2 tiles. MOAFAB’s My Chip program <strong>selected the design for fabrication and approved it for tapeout</strong> in December 2026.</dd></div>
-              <div><dt>My role</dt> <dd>I designed the instruction controller and signed multiplier, wrote most of the RTL and debugged it in QuestaSim. After reviewing synthesis timing, I proposed removing the 12-bit product register to save area while retaining the accumulator.</dd></div>
+              <div><dt>My role</dt> <dd>I designed the control FSM and signed multiplier, wrote most of the RTL and tested all 4,096 multiplier input pairs. After reviewing synthesis timing, I proposed removing the 12-bit product register while retaining the accumulator.</dd></div>
             </dl>
             <dl class="metrics" aria-label="Team results">
               <div><dt>Post-route clock period</dt><dd>65 ns</dd></div>
               <div><dt>Setup slack · slow corner</dt><dd>+1.303 ns</dd></div>
               <div><dt>Hold slack · fast corner</dt><dd>+1.174 ns</dd></div>
-              <div><dt>Clock tree sinks</dt><dd>158</dd></div>
+              <div><dt>ISA instructions tested</dt><dd>16/16</dd></div>
             </dl>
             <div class="source-links">
               <a href="https://github.com/csh030221/12bit-matrix-npu-etri-500nm" aria-label="View the matrix NPU on GitHub">View project on GitHub</a>
@@ -156,13 +156,13 @@
               <summary><span class="closed">Show controller timing and multiplier checks</span><span class="opened">Hide controller timing and multiplier checks</span><i aria-hidden="true"></i></summary>
               <div class="detail">
                 <h4>Scheduling the matrix operation</h4>
-                <p>I drew the controller’s state and timing diagrams and designed a signed 6 × 6-bit Baugh–Wooley multiplier with a Dadda tree. Each output takes two multiply–accumulate steps and a store. The multiplier feeds the adder directly, leaving just the 12-bit accumulator register in the MAC.</p>
+                <p>I drew the controller’s state and timing diagrams and designed a signed 6 × 6-bit Baugh–Wooley multiplier with a Dadda tree. MMULSW uses one datapath for eight multiply–accumulate steps and four SRAM stores in 12 execution cycles.</p>
                 <h4>Debugging at the cycle level</h4>
-                <p>I traced control errors to the first failing cycle in QuestaSim and tested all 4,096 signed multiplier input pairs. Our gate-level tests with routed delays exercised all 16 instructions and checked 17 SRAM writes.</p>
+                <p>I traced control errors to the first failing cycle in QuestaSim. Our gate-level simulation with SDF delays exercised all 16 instructions and checked 17 SRAM writes.</p>
                 <h4>Timing after register removal</h4>
-                <p>The critical path ran through the multiplier and adder to register 1. At 50 ns, the arrival time of 45.2523 ns met the 49.1531 ns requirement with +3.901 ns slack. Oasys-RTL mapped 1,052 cells, including 158 flip-flops.</p>
+                <p>At a 50 ns clock period, the critical path through the multiplier and adder met setup timing with +3.901 ns slack. Oasys-RTL mapped the core to 1,052 cells, including 158 flip-flops.</p>
                 <h4>Full-chip timing and layout</h4>
-                <p>Our chip met timing at 65 ns after routing, including clock-tree and I/O delays. The limiting setup path ended at SRAM address bit 9. The tightest hold paths ran through registers 4 and 7. Calibre reported zero DRC violations across 209 checks and matched all 28 ports in LVS.</p>
+                <p>After our team split the core’s bidirectional bus into separate input and output paths, synthesized cell area fell 1.27%, from 641,549 to 633,370 µm². The routed design met timing at 65 ns with 158 clock sinks. Calibre reported zero violations across 209 DRC checks and matched all 28 ports in LVS.</p>
               </div>
             </details>
           </div>
@@ -175,13 +175,13 @@
           <div>
             <dl class="project-roles">
               <div><dt>Overview</dt> <dd>Our accelerator multiplies two 2×2 matrices. It met the 62.5 MHz synthesis target within a 250,000 µm² area budget and passed all 1,268 cases in both RTL and gate-level simulation.</dd></div>
-              <div><dt>My role</dt> <dd>I led the Booth MAC design, wrote most of the SystemVerilog RTL and ran the functional tests. To save area, I proposed sharing one MAC across all eight products and reusing operand registers to store three of the four results.</dd></div>
+              <div><dt>My role</dt> <dd>I led the Booth MAC design, wrote most of the SystemVerilog RTL and ran functional tests. I proposed sharing one MAC across eight products and reusing operand registers to store 24 of the 32 result bits.</dd></div>
             </dl>
             <dl class="metrics" aria-label="Team results">
               <div><dt>Synthesis target</dt><dd>62.5 MHz</dd></div>
               <div><dt>Synthesis setup slack</dt><dd>+390.6 ps</dd></div>
-              <div><dt>Mapped cells</dt><dd>421</dd></div>
-              <div><dt>Cell area (µm²)</dt><dd>246,989</dd></div>
+              <div><dt>Cycles per result matrix</dt><dd>52</dd></div>
+              <div><dt>Cell area reduction</dt><dd>≥17.67%</dd></div>
             </dl>
             <div class="source-links">
               <a href="https://github.com/csh030221/booth-matrix-multiplier-slave" aria-label="View the 2×2 matrix multiplication slave on GitHub">View project on GitHub</a>
@@ -190,11 +190,11 @@
               <summary><span class="closed">Show register reuse and synthesis results</span><span class="opened">Hide register reuse and synthesis results</span><i aria-hidden="true"></i></summary>
               <div class="detail">
                 <h4>Reusing registers after the last read</h4>
-                <p>Only the first output needs its own register. After the last read of each operand, the controller stores the other three outputs in the registers for the first row of A, the first column of B and the second row of A, respectively.</p>
+                <p>Only the first result needs a dedicated 8-bit register. The other three reuse operand storage. Our team also removed unnecessary resets. Across revisions, mapped cell area fell from at least 300,000 to 246,989 µm² for 421 cells, leaving 3,011 µm² under budget.</p>
                 <h4>Sharing the adder</h4>
                 <p>One 8-bit adder handles both radix-2 Booth steps and accumulation. It computes candidate sums for both carry inputs and selects the result in stages. For the only positive overflow case, two products of (−8) × (−8) sum to +128, which the output logic clamps to +127.</p>
                 <h4>Timing and test coverage</h4>
-                <p>For ETRI 500 nm CMOS, our Oasys-RTL report showed 14.7274 ns arrival against a 15.118 ns requirement. Our team checked each result matrix and its write addresses in 12 directed cases, all 256 signed scalar input pairs embedded in matrices and 1,000 random transactions. The output became valid 52 cycles after busy asserted, or 832 ns at the simulated 16 ns clock period.</p>
+                <p>We checked result matrices and write addresses in 12 directed cases, all 256 signed 4-bit operand pairs embedded in matrices and 1,000 random transactions. In RTL simulation at 62.5 MHz, each of the 1,268 requests took 52 cycles (832 ns) from busy to valid_out.</p>
               </div>
             </details>
           </div>
@@ -210,13 +210,13 @@
             </div>
             <dl class="project-roles">
               <div><dt>Overview</dt> <dd>Our tracked rover locates and picks up tagged cans. In three hardware trials, it completed two consecutive pickups per trial.</dd></div>
-              <div><dt>My role</dt> <dd>I integrated the camera and robotic arm with the FPGA and tested the pickup sequence. To avoid false starts, I proposed tracking a tag only after detecting it in at least 10 of 30 frames and checking alignment again before grasping.</dd></div>
+              <div><dt>My role</dt> <dd>I integrated the FPGA, camera and robotic arm and tested the pickup sequence. To avoid false starts, I proposed tracking a tag only after detecting it in at least 10 of 30 frames and checking alignment again before grasping.</dd></div>
             </dl>
             <dl class="metrics" aria-label="Team results">
               <div><dt>FPGA clock</dt><dd>50 MHz</dd></div>
               <div><dt>Logic elements used</dt><dd>15%</dd></div>
               <div><dt>Servos</dt><dd>9</dd></div>
-              <div><dt>RTL scenarios passed</dt><dd>4</dd></div>
+              <div><dt>RTL scenarios passed</dt><dd>4/4</dd></div>
             </dl>
             <div class="source-links">
               <a href="https://github.com/csh030221/fpga-vision-rover" aria-label="View the RISC-V AI Vision EOD Tracked Robot on GitHub">View project on GitHub</a>
@@ -225,11 +225,11 @@
               <summary><span class="closed">Show tracking and grasp control</span><span class="opened">Hide tracking and grasp control</span><i aria-hidden="true"></i></summary>
               <div class="detail">
                 <h4>Grasp control</h4>
-                <p>The rover stops and requires 15 aligned, in-range readings in each of two consecutive 20-frame windows. The tag’s median vertical position selects a side or overhead grasp.</p>
+                <p>The rover requires at least 15 aligned, in-range readings in each of two consecutive 20-frame windows. The tag’s median vertical position selects a side or overhead grasp.</p>
                 <h4>FPGA integration</h4>
-                <p>I fitted the camera and folding arm in Fusion. FPGA logic times nine servos while C firmware checks gripper load. Two RAM copies support concurrent instruction fetch and data access.</p>
+                <p>I fitted the camera and folding arm in Fusion. The 50 MHz FPGA controls nine servos while C firmware checks gripper load. Two RAM copies support concurrent instruction fetch and data access.</p>
                 <h4>Later calibration</h4>
-                <p>The hardware trials used an earlier calibration. We checked the later 190 mm setting in four RTL simulations with camera and servo models, including stops during approach and return.</p>
+                <p>The two-pickup trials used an earlier calibration. The 190 mm setting passed four RTL scenarios with simulated peripherals, including stops during approach and return.</p>
               </div>
             </details>
           </div>
@@ -250,14 +250,14 @@
             <p class="award"><a href="#awards">Best Project Award <span lang="ko">(최우수상)</span></a></p>
             <dl class="project-roles">
               <div><dt>Overview</dt> <dd>Our six-person team won the Best Project Award for a mobile alarm. To silence it, the user must catch the robot and complete five push-ups or a 10-second plank.</dd></div>
-              <div><dt>My role</dt> <dd>I led drivetrain and electronics integration. I connected two DYNAMIXEL motors and four ultrasonic sensors to an Arduino Uno so the robot could steer around obstacles. I also helped develop the alarm.</dd></div>
+              <div><dt>My role</dt> <dd>I led drivetrain and electronics integration. I connected two DYNAMIXEL motors and four ultrasonic sensors to an Arduino Uno for obstacle avoidance and helped develop the alarm.</dd></div>
             </dl>
             <a class="print-only" href="https://csh030221.github.io/#wake-up">Watch the 12-second prototype demo</a>
             <details>
               <summary><span class="closed">Show drive and power fixes</span><span class="opened">Hide drive and power fixes</span><i aria-hidden="true"></i></summary>
               <div class="detail">
                 <h4>Obstacle avoidance</h4>
-                <p>A heavy enclosure interrupted turns. We lightened the body and lowered its center of gravity.</p>
+                <p>The robot reverses, turns and resumes driving when it detects an obstacle. We lightened the enclosure and lowered its center of gravity to prevent stalls during turns.</p>
                 <h4>Clock resets</h4>
                 <p>Motor loads caused voltage dips on the shared supply. We gave the alarm clock a separate 9 V battery to prevent resets.</p>
               </div>
@@ -286,13 +286,13 @@
       <section id="skills" class="row">
         <h2>Technical skills</h2>
         <dl class="skills">
-          <div><dt>RTL architecture</dt><dd>I partitioned the 16-core board into four DMA clusters and proposed a six-port SRAM interface. I specified how the arbiter handles reads and writes to the same row.</dd></div>
-          <div><dt>FPGA system integration</dt><dd>I integrated a Cyclone II RISC-V SoC with a HuskyLens camera and nine servos, then tested tracking, alignment and pickup on the rover.</dd></div>
-          <div><dt>SystemVerilog RTL</dt><dd>I designed the 12-bit NPU controller and signed multiplier and led the Booth MAC design. I wrote most of the RTL for both matrix designs.</dd></div>
-          <div><dt>Datapath optimization</dt><dd>I used synthesis timing to evaluate the trade-off between register area and critical path delay. For the Booth MAC, I identified when input registers could safely store results.</dd></div>
-          <div><dt>ISA and tool specifications</dt><dd>I specified how to map five Transformer layers to CPU and NPU instructions. I defined the requirements for the Python assembler and compiler and reviewed their implementation.</dd></div>
-          <div><dt>Functional verification</dt><dd>I ran most functional tests for both matrix designs, traced failing cycles in QuestaSim and tested all 4,096 multiplier input pairs. Our 16-core UVM tests caught three injected faults.</dd></div>
-          <div><dt>ASIC implementation</dt><dd>I inspected timing paths, traced routing conflicts in Nitro-SoC and reran Calibre after layout edits. All 26 support designs met the 28-pin limit and passed DRC and LVS.</dd></div>
+          <div><dt>RTL architecture</dt><dd>I organized 16 NPU cores into four DMA clusters and specified row-level arbitration for six SRAM ports. Six independent streams achieved 5.70× the single-port throughput in RTL simulation.</dd></div>
+          <div><dt>FPGA system integration</dt><dd>I integrated a HuskyLens camera and nine servos with a Cyclone II RISC-V SoC. FPGA logic handles UART timing while C firmware checks gripper load.</dd></div>
+          <div><dt>SystemVerilog RTL</dt><dd>I designed a multi-cycle controller for a 16-instruction NPU and a signed Baugh–Wooley multiplier with a Dadda tree. I wrote most of the RTL for both matrix designs.</dd></div>
+          <div><dt>Datapath optimization</dt><dd>I used static timing analysis to assess register removal in the NPU. For the Booth MAC, I identified when operand registers could store three of four results.</dd></div>
+          <div><dt>ISA and tool specifications</dt><dd>I specified how to map five Transformer layers to CPU and NPU instructions. I defined requirements for the Python assembler and compiler and reviewed their implementation.</dd></div>
+          <div><dt>Functional verification</dt><dd>I traced failing cycles in QuestaSim and tested both matrix designs. Our gate-level UVM tests matched 150/150 output words across 25 commands and caught all three injected faults.</dd></div>
+          <div><dt>ASIC implementation</dt><dd>I reviewed timing after place and route, traced routing conflicts in Nitro-SoC and reran Calibre DRC and LVS. All 26 support designs passed both checks within the 28-pin limit.</dd></div>
         </dl>
       </section>
     </div>

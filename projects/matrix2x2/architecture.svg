@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="812" viewBox="0 0 1160 812" role="img" aria-labelledby="title desc">
+  <title id="title">2×2 matrix multiplier with a shared Booth MAC</title>
+  <desc id="desc">The DMA interface accepts two 16-bit matrices and a 4-bit destination address. The register file selects signed 4-bit elements from a row of A and a column of B. A single radix-2 Booth MAC shares its 8-bit adder between multiplication and accumulation. Each saturated 8-bit result returns to the register file. C11 has its own register. C12, C21 and C22 reuse the first row of A, first column of B and second row of A. The complete 32-bit matrix and the original address return to the master.</desc>
+  <rect width="1160" height="812" fill="#132134"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#fff" text-anchor="middle" font-weight="700">
+    <g id="dma-interface">
+      <rect x="24" y="24" width="198" height="92" fill="#166573"/>
+      <text x="123" y="83" font-size="39">DMA I/O</text>
+      <g fill="#19768a">
+        <rect x="24" y="116" width="198" height="101"/>
+        <rect x="24" y="223" width="198" height="101"/>
+        <rect x="24" y="330" width="198" height="101"/>
+        <rect x="24" y="437" width="198" height="101"/>
+        <rect x="24" y="544" width="198" height="86"/>
+      </g>
+      <g font-size="36">
+        <text x="123" y="160">Matrix A</text>
+        <text x="123" y="267">Matrix B</text>
+        <text x="123" y="374">Address</text>
+        <text x="123" y="481">Matrix C</text>
+        <text x="123" y="599" font-size="33">Handshake</text>
+      </g>
+      <g font-size="31" font-weight="400">
+        <text x="123" y="198">16 bits</text>
+        <text x="123" y="305">16 bits</text>
+        <text x="123" y="412">4 bits</text>
+        <text x="123" y="519">32 bits</text>
+      </g>
+    </g>
+    <g id="register-file">
+      <rect x="306" y="24" width="344" height="92" fill="#40566e"/>
+      <text x="478" y="85" font-size="46">Register File</text>
+      <rect x="306" y="116" width="344" height="101" fill="#386da4"/>
+      <rect x="306" y="223" width="344" height="101" fill="#386da4"/>
+      <rect x="306" y="330" width="344" height="101" fill="#52677c"/>
+      <rect x="306" y="437" width="344" height="101" fill="#52677c"/>
+      <rect x="306" y="544" width="344" height="86" fill="#765893"/>
+      <g font-size="36">
+        <text x="478" y="179">Row Select</text>
+        <text x="478" y="286">Column Select</text>
+        <text x="478" y="393" font-size="35">Address Register</text>
+        <text x="478" y="500">Result Storage</text>
+        <text x="478" y="600">Scheduler FSM</text>
+      </g>
+    </g>
+    <g id="shared-mac">
+      <rect x="792" y="24" width="344" height="92" fill="#476a30"/>
+      <text x="964" y="85" font-size="46">Shared MAC</text>
+      <rect x="792" y="116" width="344" height="422" fill="#587c37"/>
+      <g font-size="36">
+        <text x="964" y="197" font-size="39">Radix-2 Booth</text>
+        <text x="964" y="244" font-size="32" font-weight="400">4 steps per product</text>
+        <text x="964" y="355" font-size="33">Shared 8-bit Adder</text>
+        <text x="964" y="432">Accumulator</text>
+        <text x="964" y="510">Saturation</text>
+      </g>
+      <path d="M816 303H1112M816 381H1112M816 459H1112" stroke="#93ad79" stroke-width="2"/>
+      <rect x="792" y="544" width="344" height="86" fill="#765893"/>
+      <text x="964" y="600" font-size="36">MAC FSM</text>
+    </g>
+    <g id="connections">
+      <g fill="#ff9280">
+        <path d="M234 161H271V148L295 167 271 186V173H234Z"/>
+        <path d="M234 268H271V255L295 274 271 293V280H234Z"/>
+        <path d="M234 356H273V346L294 361 273 376V366H234Z M294 395H255V385L234 400 255 415V405H294Z"/>
+        <path d="M294 482H257V469L233 488 257 507V494H294Z"/>
+        <path d="M666 161H750V148L776 167 750 186V173H666Z"/>
+        <path d="M666 269H750V256L776 275 750 294V281H666Z"/>
+        <path d="M776 482H692V469L666 488 692 507V494H776Z"/>
+      </g>
+      <g fill="#bea6de">
+        <path d="M232 587L252 570V581H276V570L296 587 276 604V593H252V604Z"/>
+        <path d="M666 587L691 568V581H751V568L776 587 751 606V593H691V606Z"/>
+      </g>
+      <g font-size="32">
+        <text x="721" y="138">4-bit</text>
+        <text x="721" y="246">4-bit</text>
+        <text x="721" y="459">8-bit</text>
+      </g>
+    </g>
+    <g id="result-registers">
+      <rect x="24" y="654" width="272" height="134" fill="#52677c"/>
+      <g fill="#386da4">
+        <rect x="304" y="654" width="272" height="134"/>
+        <rect x="584" y="654" width="272" height="134"/>
+        <rect x="864" y="654" width="272" height="134"/>
+      </g>
+      <g font-size="42">
+        <text x="160" y="709">C<tspan font-size="30" dy="9">11</tspan></text>
+        <text x="440" y="709">C<tspan font-size="30" dy="9">12</tspan></text>
+        <text x="720" y="709">C<tspan font-size="30" dy="9">21</tspan></text>
+        <text x="1000" y="709">C<tspan font-size="30" dy="9">22</tspan></text>
+      </g>
+      <g font-size="30" font-weight="400">
+        <text x="160" y="762">Dedicated register</text>
+        <text x="440" y="762">Reuse A row 1</text>
+        <text x="720" y="762">Reuse B column 1</text>
+        <text x="1000" y="762">Reuse A row 2</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://csh030221.github.io/">
   <title>Seung-Hee Cho — Electronic Engineering</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=npu12-28pin-1">
+  <link rel="stylesheet" href="style.css?v=matrix2x2-1">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
@@ -170,11 +170,17 @@
           </div>
         </article>
         <article class="row project-entry" tabindex="-1" id="matrix-slave" aria-labelledby="matrix-slave-title">
-          <div class="title-line">
-            <h3 id="matrix-slave-title">2×2 Matrix Multiplication Slave with a Shared Booth MAC</h3>
-            <span class="meta">Team project · <time datetime="2026-10">Oct 2026</time></span>
-          </div>
+          <figure class="project-image floorplan-image architecture" id="matrix-datapath">
+            <a href="https://csh030221.github.io/projects/matrix2x2/architecture.png" target="_blank" rel="noopener" aria-label="Open the 2×2 matrix multiplier diagram at full size">
+              <img src="projects/matrix2x2/architecture.svg" width="1160" height="812" alt="Two signed 4-bit operands feed a shared Booth MAC. Each 8-bit result returns to the register file. C11 uses a dedicated register, C12 reuses row 1 of A, C21 reuses column 1 of B and C22 reuses row 2 of A.">
+            </a>
+            <figcaption>The register file reuses both rows of A and the first column of B to store 24 of the 32 result bits.</figcaption>
+          </figure>
           <div>
+            <div class="title-line">
+              <h3 id="matrix-slave-title">2×2 Matrix Multiplication Slave with a Shared Booth MAC</h3>
+              <span class="meta">Team project · <time datetime="2026-10">Oct 2026</time></span>
+            </div>
             <dl class="project-roles">
               <div><dt>Overview</dt> <dd>Our accelerator multiplies two 2×2 matrices. It met the 62.5 MHz synthesis target within a 250,000 µm² area budget and passed all 1,268 cases in both RTL and gate-level simulation.</dd></div>
               <div><dt>My role</dt> <dd>I drew the block diagram and proposed sharing one Booth MAC across eight products. I wrote most of the SystemVerilog RTL, ran the first functional tests and used waveforms to debug the control logic.</dd></div>

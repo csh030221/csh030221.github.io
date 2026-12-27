@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Seung-Hee Cho’s engineering CV at Kyung Hee University. Selected work includes a 16-core NPU system for natural-language motor control, 500 nm CMOS design and a RISC-V FPGA rover.">
+  <meta name="description" content="Seung-Hee Cho’s work in digital system design at Kyung Hee University, from SystemVerilog RTL for a 16-core inference system to FPGA integration for a RISC-V rover.">
   <link rel="canonical" href="https://csh030221.github.io/">
   <title>Seung-Hee Cho — Electronic Engineering</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=coursework-1">
+  <link rel="stylesheet" href="style.css?v=rtl-profile-1">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
@@ -48,7 +48,11 @@
               <dd class="grade-note">85 credits including foundation courses</dd>
             </div>
           </dl>
-          <p class="summary">I design digital hardware for machine learning and robotics. I designed the signed multiplier for a 12-bit matrix NPU and later built a compiler to run a Transformer on 16 of these cores. My other projects include a shared Booth MAC and a RISC-V FPGA rover.</p>
+          <div class="summary">
+            <h2>SystemVerilog RTL design and FPGA integration</h2>
+            <p>I designed the signed multiplier for a <a href="#matrix-npu">12-bit NPU</a>, then led the RTL design of a <a href="#ax16">16-core inference system</a> with shared six&#8209;port SRAM.</p>
+            <p>On our <a href="#ai-vision-eod">RISC-V rover</a>, I integrated a Cyclone&nbsp;II FPGA and embedded C firmware with a camera and nine servos. I tested the full pickup sequence on the robot, from detecting a tag to lifting the can.</p>
+          </div>
           <div class="contacts">
             <a href="mailto:csh030221@khu.ac.kr">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>

@@ -271,12 +271,12 @@
       <section id="skills" class="row">
         <h2>Technical skills</h2>
         <dl class="skills">
-          <div><dt>Hardware and software co-design</dt><dd>Designed a multi-chip SystemVerilog system with six-port SRAM arbitration. Wrote a Python assembler and a compiler that maps Transformer inference to 16 NPU cores and schedules DMA transfers.</dd></div>
-          <div><dt>Arithmetic RTL</dt><dd>Designed a signed 6 × 6-bit Baugh–Wooley multiplier in SystemVerilog with a Dadda reduction tree. On a separate matrix accelerator, I co-designed a datapath that shares one radix-2 Booth MAC across eight products.</dd></div>
-          <div><dt>Functional verification</dt><dd>Checked all 4,096 multiplier input pairs in Icarus Verilog and compared NPU memory writes with a Python instruction-set model. For the matrix slave, a SystemVerilog scoreboard checked 1,268 result matrices and return addresses in ModelSim.</dd></div>
-          <div><dt>Post-route static timing analysis</dt><dd>On the 12-bit NPU, our team traced the smallest setup and hold margins across five reported paths per check. We checked the SRAM address output against its I/O delay budget at the slow corner and register-file feedback against the hold requirement at the fast corner.</dd></div>
-          <div><dt>Physical design and verification</dt><dd>Our NPU team used Nitro-SoC for floorplanning, clock-tree synthesis and routing. We checked the layout with Calibre DRC and LVS, then used Calibre xRC and Eldo to simulate reset and clock behavior with extracted parasitics.</dd></div>
-          <div><dt>FPGA and embedded C</dt><dd>Integrated the five-stage RISC-V SoC on a Cyclone II FPGA with a HuskyLens camera and DYNAMIXEL AX-12A servos. Tested the compiled C control firmware in Verilator with simulated camera and actuator feedback.</dd></div>
+          <div><dt>RTL architecture</dt><dd>I designed a six-port SRAM interface with row-level arbitration to replace a single 48-bit port. In RTL simulation, six independent transfers of 512 rows each took 542 cycles, down from 3,088.</dd></div>
+          <div><dt>FPGA system integration</dt><dd>I integrated a DYNAMIXEL packet engine into the rover’s RISC-V SoC. The Cyclone II FPGA handles serial timing for nine servos while C firmware steers the rover using camera feedback and checks gripper load before lifting.</dd></div>
+          <div><dt>SystemVerilog datapaths</dt><dd>I designed a signed 6 × 6-bit Baugh–Wooley multiplier with a Dadda tree. To save area on a separate matrix accelerator, I co-designed a datapath that shares one Booth MAC and reuses operand registers for three of four results.</dd></div>
+          <div><dt>ISA and compiler design</dt><dd>I designed the CPU and NPU instruction sets and wrote a Python assembler and compiler. My compiler maps different tokens to each cluster’s four cores so they can reuse the same weights.</dd></div>
+          <div><dt>ASIC implementation</dt><dd>I led physical design for a 500 nm system with a 28-pin limit per chip. All 26 support designs passed Calibre DRC and LVS. Our team also analyzed setup and hold paths in Nitro-SoC for the 12-bit NPU.</dd></div>
+          <div><dt>Functional verification</dt><dd>I tested all 4,096 multiplier input pairs and checked NPU memory writes against a Python model. Our gate-level UVM regression matched all 150 expected output words across 25 cases and caught three injected faults.</dd></div>
         </dl>
       </section>
     </div>

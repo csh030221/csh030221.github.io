@@ -351,6 +351,7 @@ footer{border-top:1px solid #d6dce4;padding:23px 0 30px}
 .skip{position:fixed;left:-9999px;top:0;background:white;padding:12px;z-index:2}
 .skip:focus{left:0}
 @media screen{
+  #npu-floorplan a{display:block;cursor:zoom-in}
   #npu-floorplan::before,#npu-floorplan::after{display:none}
 }
 @media screen and (max-width:820px){
@@ -361,10 +362,14 @@ footer{border-top:1px solid #d6dce4;padding:23px 0 30px}
   #matrix-npu .source-links{margin-top:0}
 }
 @media print{
-  #npu-floorplan{width:76mm;margin:1mm 0 1.5mm 4mm}
-  #matrix-npu,#matrix-slave{font-size:9.5pt;padding-block:3mm}
-  #matrix-npu .metrics{clear:both}
+  #npu-floorplan{width:76mm;margin:0 0 1.5mm 4mm}
+  #npu-floorplan a{display:block}
+  #matrix-npu,#matrix-slave{font-size:9.5pt;padding-block:2.6mm}
+  #matrix-npu .metrics{clear:none;gap:1mm;align-items:start}
+  #matrix-npu .metrics dt{font-size:8pt}
+  #matrix-npu .source-links{clear:both}
+  :is(#matrix-npu,#matrix-slave) .source-links{margin:1.4mm 0}
   :is(#matrix-npu,#matrix-slave) .metrics{padding-block:1.65mm;margin-block:1.65mm}
-  :is(#matrix-npu,#matrix-slave) .detail h4{margin-top:1.65mm}
-  :is(#matrix-npu,#matrix-slave) .detail p{margin-top:.75mm;line-height:1.23}
+  :is(#matrix-npu,#matrix-slave) .detail h4{margin-top:1.45mm}
+  :is(#matrix-npu,#matrix-slave) .detail p{margin-top:.75mm;line-height:1.22;font-size:9.25pt}
 }

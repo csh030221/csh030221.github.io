@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://csh030221.github.io/">
   <title>Seung-Hee Cho — Electronic Engineering</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=npu12-blocks-1">
+  <link rel="stylesheet" href="style.css?v=npu12-28pin-1">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
@@ -131,8 +131,10 @@
         </article>
         <article class="row project-entry" tabindex="-1" id="matrix-npu" aria-labelledby="npu-title">
           <figure class="project-image floorplan-image architecture" id="npu-floorplan">
-            <img src="projects/npu12/architecture.svg" width="1240" height="752" alt="12-bit NPU with a shared ALU core, program counter, controller, instruction register, register file and bidirectional SRAM data bus.">
-            <figcaption>The NPU fetches instructions and exchanges data with external SRAM over the same 12-bit bus.</figcaption>
+            <a href="https://csh030221.github.io/npu-floorplan-review.png?v=28pin" target="_blank" rel="noopener" aria-label="Open the 28-pin NPU block diagram at full size">
+              <img src="projects/npu12/architecture.svg?v=28pin" width="960" height="840" alt="Seven pads on each side frame the 12-bit NPU core, showing the ALU, program counter, controller, instruction register, register file and SRAM interface.">
+            </a>
+            <figcaption>The 28 pads surround the NPU core. Instructions and data share a 12-bit bus to external SRAM.</figcaption>
           </figure>
           <div>
             <div class="title-line">

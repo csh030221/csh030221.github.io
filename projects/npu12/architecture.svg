@@ -1,39 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 752" width="1240" height="752" role="img" aria-labelledby="title desc">
-  <title id="title">12-bit matrix NPU functional block diagram</title>
-  <desc id="desc">The ALU core, program counter, controller, instruction register and register file share an interface to external SRAM. Data is bidirectional. Address and control are outputs. Blocks show functions only.</desc>
-  <rect width="1240" height="752" fill="#fff"/>
-  <rect width="1140" height="752" fill="#0c1925"/>
-  <rect x="16" y="16" width="452" height="338" fill="#476a30"/>
-  <rect x="16" y="145" width="452" height="209" fill="#587c37"/>
-  <rect x="16" y="368" width="452" height="130" fill="#386da4"/>
-  <rect x="482" y="16" width="365" height="222" fill="#765893"/>
-  <rect x="482" y="252" width="365" height="246" fill="#386da4"/>
-  <rect x="16" y="512" width="831" height="224" fill="#52677c"/>
-  <rect x="861" y="16" width="76" height="720" fill="#166573"/>
-  <rect x="951" y="16" width="173" height="230" fill="#19768a"/>
-  <rect x="951" y="260" width="173" height="232" fill="#19768a"/>
-  <rect x="951" y="506" width="173" height="230" fill="#19768a"/>
-  <g text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-weight="bold">
-    <text x="242" y="104" font-size="66">ALU Core</text>
-    <g font-size="45" font-weight="normal">
-      <text x="242" y="209">6 × 6-bit Multiplier</text>
-      <text x="242" y="267">12-bit Adder</text>
-      <text x="242" y="325">Accumulator</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 840" width="960" height="840" role="img" aria-labelledby="title desc">
+  <title id="title">12-bit matrix NPU with 28 I/O pads</title>
+  <desc id="desc">Seven pads on each side surround the NPU core. The core contains the ALU, program counter, controller, instruction register, register file and SRAM interface. Arrows show the direction of data, address and control signals. Pad positions are illustrative.</desc>
+  <rect width="960" height="840" fill="#132134"/>
+  <rect x="102" y="42" width="756" height="756" fill="#879bae"/>
+  <rect x="104" y="44" width="752" height="752" fill="#213044"/>
+  <g fill="#a7c0d7">
+    <g id="corners">
+      <rect x="142" y="83" width="111" height="111"/>
+      <rect x="706" y="83" width="111" height="111"/>
+      <rect x="142" y="646" width="111" height="111"/>
+      <rect x="706" y="646" width="111" height="111"/>
     </g>
-    <text x="242" y="449" font-size="46">Program Counter</text>
-    <text x="664.5" y="147" font-size="57">Controller</text>
-    <text font-size="55"><tspan x="664.5" y="363">Instruction</tspan><tspan x="664.5" y="427">Register</tspan></text>
-    <text x="431.5" y="649" font-size="76">Register File</text>
-    <text transform="translate(916 376) rotate(-90)" font-size="51">SRAM Interface</text>
-    <g font-size="39" font-weight="normal">
-      <text x="1037.5" y="145">Data</text>
-      <text x="1037.5" y="390">Address</text>
-      <text x="1037.5" y="635">Control</text>
+    <g id="pads-top">
+      <rect x="273" y="45" width="54" height="148"/>
+      <rect x="333" y="45" width="54" height="148"/>
+      <rect x="393" y="45" width="54" height="148"/>
+      <rect x="453" y="45" width="54" height="148"/>
+      <rect x="513" y="45" width="54" height="148"/>
+      <rect x="573" y="45" width="54" height="148"/>
+      <rect x="633" y="45" width="54" height="148"/>
+    </g>
+    <g id="pads-right">
+      <rect x="707" y="213" width="148" height="54"/>
+      <rect x="707" y="273" width="148" height="54"/>
+      <rect x="707" y="333" width="148" height="54"/>
+      <rect x="707" y="393" width="148" height="54"/>
+      <rect x="707" y="453" width="148" height="54"/>
+      <rect x="707" y="513" width="148" height="54"/>
+      <rect x="707" y="573" width="148" height="54"/>
+    </g>
+    <g id="pads-bottom">
+      <rect x="273" y="647" width="54" height="148"/>
+      <rect x="333" y="647" width="54" height="148"/>
+      <rect x="393" y="647" width="54" height="148"/>
+      <rect x="453" y="647" width="54" height="148"/>
+      <rect x="513" y="647" width="54" height="148"/>
+      <rect x="573" y="647" width="54" height="148"/>
+      <rect x="633" y="647" width="54" height="148"/>
+    </g>
+    <g id="pads-left">
+      <rect x="105" y="213" width="148" height="54"/>
+      <rect x="105" y="273" width="148" height="54"/>
+      <rect x="105" y="333" width="148" height="54"/>
+      <rect x="105" y="393" width="148" height="54"/>
+      <rect x="105" y="453" width="148" height="54"/>
+      <rect x="105" y="513" width="148" height="54"/>
+      <rect x="105" y="573" width="148" height="54"/>
     </g>
   </g>
-  <g fill="#ce564c">
-    <path d="M1118 131l34-31v19h50v-19l34 31-34 31v-19h-50v19z"/>
-    <path d="M1118 364h84v-19l34 31-34 31v-19h-84z"/>
-    <path d="M1118 609h84v-19l34 31-34 31v-19h-84z"/>
+  <g id="core" transform="translate(255 195)" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" fill="#fff">
+    <rect width="448" height="450" fill="#0c1925"/>
+    <g id="arithmetic">
+      <rect x="5" y="5" width="167" height="194" fill="#476a30"/>
+      <rect x="5" y="80" width="167" height="119" fill="#587c37"/>
+      <text x="88.5" y="53" font-size="31">ALU Core</text>
+      <g font-weight="400" font-size="20">
+        <text x="88.5" y="111" font-size="18.5">6 × 6-bit Multiplier</text>
+        <text x="88.5" y="146">12-bit Adder</text>
+        <text x="88.5" y="180">Accumulator</text>
+      </g>
+    </g>
+    <rect x="5" y="205" width="167" height="77" fill="#386da4"/>
+    <text x="88.5" y="236" font-size="23"><tspan x="88.5">Program</tspan><tspan x="88.5" y="262">Counter</tspan></text>
+    <rect x="178" y="5" width="137" height="128" fill="#765893"/>
+    <text x="246.5" y="77" font-size="24">Controller</text>
+    <rect x="178" y="139" width="137" height="143" fill="#386da4"/>
+    <text x="246.5" y="204" font-size="23"><tspan x="246.5">Instruction</tspan><tspan x="246.5" y="232">Register</tspan></text>
+    <rect x="5" y="288" width="310" height="157" fill="#52677c"/>
+    <text x="160" y="379" font-size="37">Register File</text>
+    <g id="external-sram">
+      <rect x="321" y="5" width="31" height="440" fill="#166573"/>
+      <text transform="translate(344 225) rotate(-90)" font-size="23">SRAM Interface</text>
+      <g fill="#19768a">
+        <rect x="358" y="5" width="85" height="143"/>
+        <rect x="358" y="154" width="85" height="142"/>
+        <rect x="358" y="302" width="85" height="143"/>
+      </g>
+      <g font-size="18">
+        <text x="400.5" y="68">Data</text>
+        <text x="400.5" y="216">Address</text>
+        <text x="400.5" y="365">Control</text>
+      </g>
+      <g fill="#ff9280">
+        <path d="M376 94l12-11v7h25v-7l12 11-12 11v-7h-25v7z"/>
+        <path d="M379 238h34v-7l12 11-12 11v-7h-34z"/>
+        <path d="M379 386h34v-7l12 11-12 11v-7h-34z"/>
+      </g>
+    </g>
   </g>
 </svg>
